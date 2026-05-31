@@ -11,11 +11,9 @@ export function Hero() {
         </div>
 
         <h1 className="reveal text-balance text-5xl font-semibold leading-[1.05] tracking-tightest md:text-7xl lg:text-[5.5rem]">
-          <span className="text-gradient">As melhores ideias</span>
+          <span className="text-gradient">Suas ideias têm mais valor</span>
           <br />
-          <span className="text-muted-foreground">sobre os produtos que você usa</span>
-          <br />
-          <span className="text-gradient">todos os dias têm valor.</span>
+          <span className="text-muted-foreground">do que você imagina.</span>
         </h1>
 
         <p className="reveal mx-auto mt-8 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">
