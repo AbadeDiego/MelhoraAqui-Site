@@ -17,9 +17,8 @@ export function Hero() {
         </h1>
 
         <p className="reveal mx-auto mt-8 max-w-2xl text-pretty text-base text-muted-foreground md:text-lg">
-          Consumidores ajudam a construir produtos melhores em segundos pelo WhatsApp.
-          Empresas transformam essas contribuições em inteligência estratégica para inovar
-          antes da concorrência.
+          Em segundos, compartilhe suas ideias pelo WhatsApp, ajude empresas a identificar
+          oportunidades e seja reconhecido e recompensado por contribuições que geram impacto real.
         </p>
 
         <div className="reveal mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
