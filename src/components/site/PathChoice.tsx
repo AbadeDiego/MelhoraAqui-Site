@@ -16,7 +16,7 @@ export function PathChoice() {
             title="Transforme suas ideias em impacto e recompensas."
             cta="Quero Participar"
             href="#consumidor"
-            accent="from-[oklch(0.72_0.17_152_/_0.25)] to-transparent"
+            accent="from-[oklch(0.55_0.24_295_/_0.18)] to-transparent"
           />
           <PathCard
             emoji="🏢"
@@ -24,7 +24,7 @@ export function PathChoice() {
             title="Transforme opiniões em vantagem competitiva."
             cta="Quero Conhecer"
             href="#empresa"
-            accent="from-[oklch(0.72_0.16_250_/_0.25)] to-transparent"
+            accent="from-[oklch(0.78_0.12_295_/_0.22)] to-transparent"
           />
         </div>
       </div>
@@ -38,7 +38,7 @@ function PathCard({
   return (
     <a
       href={href}
-      className="group relative overflow-hidden rounded-3xl glass p-8 transition-all hover:-translate-y-1 hover:shadow-elegant md:p-12"
+      className="group relative overflow-hidden rounded-3xl glass p-8 shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant md:p-12"
     >
       <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-0 transition-opacity duration-700 group-hover:opacity-100`} />
       <div className="relative">

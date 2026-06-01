@@ -49,7 +49,7 @@ export function EnterpriseJourney() {
 
         <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((b, i) => (
-            <div key={b.t} className="reveal group relative overflow-hidden rounded-2xl glass p-7 transition-all hover:-translate-y-1 hover:shadow-elegant">
+            <div key={b.t} className="reveal group relative overflow-hidden rounded-2xl glass p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant">
               <div className="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-[var(--color-accent)]/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
               <div className="relative">
                 <div className="text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</div>
@@ -91,9 +91,9 @@ export function EnterpriseJourney() {
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Não somos</div>
               <ul className="mt-6 space-y-3">
                 {naoSomos.map((x) => (
-                  <li key={x} className="flex items-center gap-3 text-foreground/70">
+                  <li key={x} className="flex items-center gap-3 text-muted-foreground">
                     <span className="text-base text-destructive">✕</span>
-                    <span className="line-through decoration-white/20">{x}</span>
+                    <span className="line-through decoration-border">{x}</span>
                   </li>
                 ))}
               </ul>
@@ -105,7 +105,7 @@ export function EnterpriseJourney() {
                 <ul className="mt-6 space-y-3">
                   {somos.map((x) => (
                     <li key={x} className="flex items-center gap-3">
-                      <span className="text-base text-[var(--color-whatsapp)]">✓</span>
+                      <span className="text-base text-[var(--color-accent)]">✓</span>
                       <span className="font-medium">{x}</span>
                     </li>
                   ))}
@@ -119,7 +119,7 @@ export function EnterpriseJourney() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full glass-strong px-7 py-3.5 text-sm font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)] hover:shadow-glow"
             >
               Falar com nosso time
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">

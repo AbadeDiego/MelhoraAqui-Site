@@ -36,7 +36,7 @@ export function Nav() {
           href={WHATSAPP_URL}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full bg-foreground px-4 py-2 text-xs font-medium text-background transition hover:opacity-90"
+          className="rounded-full bg-primary px-4 py-2 text-xs font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)]"
         >
           Participar
         </a>
