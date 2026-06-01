@@ -16,7 +16,7 @@ export function PathChoice() {
             title="Transforme suas ideias em impacto e recompensas."
             cta="Quero Participar"
             href="#consumidor"
-            accent="from-[oklch(0.72_0.17_152_/_0.25)] to-transparent"
+            accent="from-[oklch(0.55_0.24_295_/_0.18)] to-transparent"
           />
           <PathCard
             emoji="🏢"
@@ -24,7 +24,7 @@ export function PathChoice() {
             title="Transforme opiniões em vantagem competitiva."
             cta="Quero Conhecer"
             href="#empresa"
-            accent="from-[oklch(0.72_0.16_250_/_0.25)] to-transparent"
+            accent="from-[oklch(0.78_0.12_295_/_0.22)] to-transparent"
           />
         </div>
       </div>
