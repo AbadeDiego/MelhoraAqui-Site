@@ -49,7 +49,7 @@ export function EnterpriseJourney() {
 
         <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {benefits.map((b, i) => (
-            <div key={b.t} className="reveal group relative overflow-hidden rounded-2xl glass p-7 transition-all hover:-translate-y-1 hover:shadow-elegant">
+            <div key={b.t} className="reveal group relative overflow-hidden rounded-2xl glass p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant">
               <div className="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-[var(--color-accent)]/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
               <div className="relative">
                 <div className="text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</div>
