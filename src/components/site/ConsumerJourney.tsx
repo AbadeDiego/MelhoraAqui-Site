@@ -92,12 +92,12 @@ export function ConsumerJourney() {
           </div>
           <div className="reveal mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {rewards.map((r) => (
-              <div key={r.p} className="group relative overflow-hidden rounded-2xl glass p-8 text-center transition-all hover:-translate-y-1 hover:shadow-elegant">
-                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--color-accent)]/10 blur-2xl transition-opacity group-hover:opacity-100 opacity-50" />
+              <div key={r.p} className="group relative overflow-hidden rounded-2xl glass p-8 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant">
+                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--color-accent)]/20 blur-2xl transition-opacity group-hover:opacity-100 opacity-60" />
                 <div className="relative">
                   <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Pontos</div>
-                  <div className="mt-2 text-5xl font-semibold tracking-tightest text-gradient">{r.p}</div>
-                  <div className="mt-4 h-px w-12 mx-auto bg-white/10" />
+                  <div className="mt-2 text-5xl font-semibold tracking-tightest text-gradient-accent">{r.p}</div>
+                  <div className="mt-4 h-px w-12 mx-auto bg-border" />
                   <div className="mt-4 text-lg font-medium">R$ {r.v}</div>
                 </div>
               </div>
