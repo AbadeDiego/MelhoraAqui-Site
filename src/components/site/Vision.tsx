@@ -32,8 +32,8 @@ export function FinalCTA() {
   return (
     <section className="relative overflow-hidden px-6 py-32 md:py-44">
       <div className="absolute inset-0">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,oklch(0.72_0.16_250_/_0.25),transparent_60%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,oklch(0.72_0.17_152_/_0.18),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,oklch(0.55_0.24_295_/_0.18),transparent_60%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom,oklch(0.78_0.12_295_/_0.22),transparent_55%)]" />
       </div>
       <div className="relative mx-auto max-w-4xl text-center">
         <h2 className="reveal text-balance text-4xl font-semibold tracking-tightest md:text-7xl">
@@ -49,7 +49,7 @@ export function FinalCTA() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-9 py-4 text-base font-medium text-background transition-all hover:scale-[1.02] hover:shadow-glow"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-9 py-4 text-base font-medium text-primary-foreground transition-all hover:bg-[var(--color-accent-hover)] hover:scale-[1.02] hover:shadow-glow"
           >
             Começar Agora
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:translate-x-1">
