@@ -72,8 +72,8 @@ export function ConsumerJourney() {
           </h3>
           <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {benefits.map((b, i) => (
-              <div key={i} className="reveal glass rounded-2xl p-6 transition-all hover:-translate-y-0.5 hover:bg-white/[0.06]">
-                <div className="mb-4 grid h-9 w-9 place-items-center rounded-xl bg-white/5 text-xs text-muted-foreground">
+              <div key={i} className="reveal glass rounded-2xl p-6 shadow-card transition-all hover:-translate-y-0.5 hover:bg-card">
+                <div className="mb-4 grid h-9 w-9 place-items-center rounded-xl bg-[var(--color-accent)]/10 text-xs font-medium text-[var(--color-accent)]">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <p className="text-sm leading-relaxed text-foreground/90">{b}</p>
