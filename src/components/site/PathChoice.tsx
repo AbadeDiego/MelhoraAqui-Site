@@ -38,7 +38,7 @@ function PathCard({
   return (
     <a
       href={href}
-      className="group relative overflow-hidden rounded-3xl glass p-8 transition-all hover:-translate-y-1 hover:shadow-elegant md:p-12"
+      className="group relative overflow-hidden rounded-3xl glass p-8 shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant md:p-12"
     >
       <div className={`absolute inset-0 bg-gradient-to-br ${accent} opacity-0 transition-opacity duration-700 group-hover:opacity-100`} />
       <div className="relative">
