@@ -105,7 +105,7 @@ export function EnterpriseJourney() {
                 <ul className="mt-6 space-y-3">
                   {somos.map((x) => (
                     <li key={x} className="flex items-center gap-3">
-                      <span className="text-base text-[var(--color-whatsapp)]">✓</span>
+                      <span className="text-base text-[var(--color-accent)]">✓</span>
                       <span className="font-medium">{x}</span>
                     </li>
                   ))}
