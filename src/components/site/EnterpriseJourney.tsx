@@ -119,7 +119,7 @@ export function EnterpriseJourney() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full glass-strong px-7 py-3.5 text-sm font-medium transition hover:bg-white/10"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)] hover:shadow-glow"
             >
               Falar com nosso time
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
