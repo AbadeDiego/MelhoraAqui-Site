@@ -59,7 +59,7 @@ function FlowAnimation() {
   ];
   return (
     <div className="reveal relative mt-20 md:mt-28">
-      <div className="absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent md:block" />
+      <div className="absolute inset-x-0 top-1/2 hidden h-px -translate-y-1/2 bg-gradient-to-r from-transparent via-border to-transparent md:block" />
       <div className="relative mx-auto grid grid-cols-3 gap-3 sm:grid-cols-4 md:flex md:items-center md:justify-between md:gap-2">
         {nodes.map((n, i) => (
           <div
