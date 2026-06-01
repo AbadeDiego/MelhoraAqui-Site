@@ -108,7 +108,7 @@ export function ConsumerJourney() {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background transition hover:scale-[1.02] hover:shadow-glow"
+              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)] hover:scale-[1.02] hover:shadow-glow"
             >
               Quero participar
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
