@@ -26,7 +26,7 @@ export function Hero() {
             href={WHATSAPP_URL}
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-3.5 text-sm font-medium text-background transition-all hover:scale-[1.02] hover:shadow-glow"
+            className="group inline-flex items-center justify-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition-all hover:bg-[var(--color-accent-hover)] hover:scale-[1.02] hover:shadow-glow"
           >
             Participar pelo WhatsApp
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="transition-transform group-hover:translate-x-0.5">
@@ -35,7 +35,7 @@ export function Hero() {
           </a>
           <a
             href="#consumidor"
-            className="inline-flex items-center justify-center rounded-full glass px-7 py-3.5 text-sm font-medium text-foreground transition hover:bg-white/10"
+            className="inline-flex items-center justify-center rounded-full glass px-7 py-3.5 text-sm font-medium text-foreground transition hover:bg-card"
           >
             Conheça a plataforma
           </a>
