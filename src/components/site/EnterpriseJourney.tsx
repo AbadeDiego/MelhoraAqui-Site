@@ -91,9 +91,9 @@ export function EnterpriseJourney() {
               <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Não somos</div>
               <ul className="mt-6 space-y-3">
                 {naoSomos.map((x) => (
-                  <li key={x} className="flex items-center gap-3 text-foreground/70">
+                  <li key={x} className="flex items-center gap-3 text-muted-foreground">
                     <span className="text-base text-destructive">✕</span>
-                    <span className="line-through decoration-white/20">{x}</span>
+                    <span className="line-through decoration-border">{x}</span>
                   </li>
                 ))}
               </ul>
