@@ -125,11 +125,11 @@ export function ConsumerJourney() {
 function WhatsappPreview() {
   return (
     <div className="reveal relative mx-auto w-full max-w-sm">
-      <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[var(--color-whatsapp)]/20 to-[var(--color-accent)]/10 blur-2xl" />
+      <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[var(--color-accent)]/20 to-[var(--color-accent-soft)]/15 blur-2xl" />
       <div className="relative rounded-[2.5rem] glass-strong p-3 shadow-elegant">
-        <div className="rounded-[2rem] bg-[oklch(0.06_0_0)] p-5">
-          <div className="flex items-center gap-3 border-b border-white/5 pb-4">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-whatsapp)]/20 text-sm">
+        <div className="rounded-[2rem] bg-card p-5">
+          <div className="flex items-center gap-3 border-b border-border pb-4">
+            <div className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-accent)]/15 text-sm">
               ✨
             </div>
             <div>
