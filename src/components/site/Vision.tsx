@@ -64,7 +64,7 @@ export function FinalCTA() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/5 px-6 py-14">
+    <footer className="border-t border-border px-6 py-14">
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 md:flex-row">
         <div className="flex items-center gap-2 text-sm font-semibold tracking-tight">
           <span className="inline-block h-2 w-2 rounded-full bg-[var(--color-accent)]" />
