@@ -159,10 +159,10 @@ function Bubble({
       <div
         className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
           isRight
-            ? "bg-[var(--color-whatsapp)]/90 text-[var(--color-whatsapp-foreground)]"
+            ? "bg-[var(--color-whatsapp)] text-[var(--color-whatsapp-foreground)]"
             : accent
-              ? "bg-gradient-to-br from-[var(--color-accent)]/40 to-[var(--color-accent)]/20 text-foreground"
-              : "bg-white/5 text-foreground/90"
+              ? "bg-gradient-to-br from-[var(--color-accent)]/15 to-[var(--color-accent-soft)]/15 text-foreground border border-[var(--color-accent)]/20"
+              : "bg-muted text-foreground/90"
         }`}
       >
         {children}
