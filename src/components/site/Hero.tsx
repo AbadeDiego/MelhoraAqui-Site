@@ -1,18 +1,66 @@
+import { useCallback, useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import { WHATSAPP_URL } from "@/lib/links";
 import perceptionAsset from "@/assets/hero-perception.png.asset.json";
 import suggestionAsset from "@/assets/hero-suggestion.png.asset.json";
 import rewardAsset from "@/assets/hero-reward.png.asset.json";
 
+type Slide = {
+  step: string;
+  label: string;
+  title: string;
+  description: string;
+  image: string;
+  imageAlt: string;
+  cta: { label: string; href: string };
+  accent: string;
+};
+
+const SLIDES: Slide[] = [
+  {
+    step: "01",
+    label: "Percepção",
+    title: "Uma ideia nasce no dia a dia.",
+    description:
+      "O momento em que alguém percebe algo que poderia ser melhor — em um produto, uma embalagem ou uma experiência.",
+    image: perceptionAsset.url,
+    imageAlt: "Consumidora observando produto no supermercado",
+    cta: { label: "Compartilhar uma ideia", href: WHATSAPP_URL },
+    accent: "💡",
+  },
+  {
+    step: "02",
+    label: "Contribuição",
+    title: "Em segundos, pelo WhatsApp.",
+    description:
+      "Sem cadastros, sem formulários. Sua percepção chega direto às empresas que podem transformá-la em melhoria real.",
+    image: suggestionAsset.url,
+    imageAlt: "Consumidora enviando sugestão pelo WhatsApp",
+    cta: { label: "Enviar agora", href: WHATSAPP_URL },
+    accent: "✨",
+  },
+  {
+    step: "03",
+    label: "Impacto",
+    title: "Reconhecimento que importa.",
+    description:
+      "Contribuições relevantes são reconhecidas e recompensadas. Você ajuda a construir os produtos que usa.",
+    image: rewardAsset.url,
+    imageAlt: "Consumidora recebendo reconhecimento pela contribuição",
+    cta: { label: "Quero participar", href: WHATSAPP_URL },
+    accent: "🏆",
+  },
+];
+
 export function Hero() {
   return (
     <section id="top" className="relative overflow-hidden pt-32 pb-24 md:pt-40 md:pb-32">
-      {/* Soft background glows */}
       <div className="absolute inset-0 bg-hero-glow pointer-events-none" />
       <div className="pointer-events-none absolute -top-32 -left-32 h-[480px] w-[480px] rounded-full bg-[oklch(0.78_0.12_295/0.18)] blur-3xl" />
       <div className="pointer-events-none absolute top-40 right-0 h-[520px] w-[520px] rounded-full bg-[oklch(0.55_0.24_295/0.10)] blur-3xl" />
 
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-20">
-        {/* LEFT — Content */}
+      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-[1fr_1fr] lg:gap-20">
+        {/* LEFT — Institutional */}
         <div className="relative">
           <div className="reveal mb-8 inline-flex items-center gap-2 rounded-full glass px-4 py-1.5 text-xs font-medium text-muted-foreground">
             <span className="relative flex h-2 w-2">
@@ -22,7 +70,7 @@ export function Hero() {
             Disponível pelo WhatsApp
           </div>
 
-          <h1 className="reveal text-balance text-5xl font-semibold leading-[1.02] tracking-tightest md:text-6xl lg:text-[4.5rem]">
+          <h1 className="reveal text-balance text-5xl font-semibold leading-[1.02] tracking-tightest md:text-6xl lg:text-[4.25rem]">
             <span className="text-gradient">Grandes melhorias</span>
             <br />
             <span className="text-foreground">começam com</span>
@@ -31,9 +79,8 @@ export function Hero() {
           </h1>
 
           <p className="reveal mt-8 max-w-xl text-pretty text-base leading-relaxed text-muted-foreground md:text-lg">
-            Em segundos, compartilhe suas ideias pelo WhatsApp. Ajude empresas a identificar
-            oportunidades, impulsione melhorias reais e seja reconhecido pelas contribuições
-            que fazem a diferença.
+            Compartilhe suas ideias pelo WhatsApp, ajude empresas a identificar oportunidades
+            e seja reconhecido por contribuições que geram impacto real.
           </p>
 
           <div className="reveal mt-10 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
@@ -49,16 +96,13 @@ export function Hero() {
               </svg>
             </a>
             <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
+              href="#como-funciona"
               className="inline-flex items-center justify-center rounded-full glass px-7 py-3.5 text-sm font-medium text-foreground transition hover:bg-card"
             >
               Como Funciona
             </a>
           </div>
 
-          {/* Trust microcopy */}
           <div className="reveal mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
             <div className="flex items-center gap-2">
               <span className="h-1 w-1 rounded-full bg-primary" />
@@ -75,138 +119,135 @@ export function Hero() {
           </div>
         </div>
 
-        {/* RIGHT — Visual composition */}
-        <HeroVisual />
+        {/* RIGHT — Dynamic carousel */}
+        <HeroCarousel />
       </div>
     </section>
   );
 }
 
-function HeroVisual() {
+function HeroCarousel() {
+  const [emblaRef, emblaApi] = useEmblaCarousel({ loop: true, align: "center" });
+  const [selected, setSelected] = useState(0);
+
+  useEffect(() => {
+    if (!emblaApi) return;
+    const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
+    emblaApi.on("select", onSelect);
+    onSelect();
+    return () => {
+      emblaApi.off("select", onSelect);
+    };
+  }, [emblaApi]);
+
+  const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
+  const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
+  const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
+
   return (
-    <div className="reveal relative mx-auto h-[640px] w-full max-w-[560px] md:h-[720px]">
-      {/* Ambient gradient halo */}
-      <div className="absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,oklch(0.78_0.12_295/0.25),transparent_60%)]" />
+    <div className="reveal relative mx-auto w-full max-w-[520px]">
+      {/* Ambient halo */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,oklch(0.78_0.12_295/0.22),transparent_65%)]" />
 
-      {/* IMAGE — Contribuição (top-right, back) */}
-      <div
-        className="absolute right-0 top-0 w-[42%] animate-float"
-        style={{ animationDelay: "0.4s" }}
-      >
-        <div className="relative overflow-hidden rounded-[22px] border border-border bg-card shadow-card ring-1 ring-black/[0.02] rotate-[3deg]">
-          <img
-            src={suggestionAsset.url}
-            alt="Consumidora enviando sugestão pelo WhatsApp"
-            className="aspect-[9/16] w-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-medium text-foreground backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-whatsapp)]" />
-            02 · Contribuição
+      <div className="relative">
+        <div className="overflow-hidden rounded-[28px]" ref={emblaRef}>
+          <div className="flex">
+            {SLIDES.map((slide) => (
+              <div key={slide.step} className="min-w-0 shrink-0 grow-0 basis-full px-1">
+                <SlideCard slide={slide} />
+              </div>
+            ))}
           </div>
         </div>
 
-        {/* Card — Sugestão enviada */}
-        <div
-          className="absolute -right-4 top-16 w-[210px] rounded-2xl border border-border bg-white/90 p-3 shadow-card backdrop-blur-xl animate-float"
-          style={{ animationDelay: "0.8s" }}
+        {/* Arrows */}
+        <button
+          type="button"
+          onClick={scrollPrev}
+          aria-label="Anterior"
+          className="absolute -left-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-card backdrop-blur-xl transition hover:bg-card hover:scale-105 md:-left-5"
         >
-          <div className="mb-1 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[var(--color-accent-soft)] text-sm">✨</div>
-            <div className="text-[11px] font-semibold text-foreground">Sugestão enviada</div>
-          </div>
-          <p className="text-[10px] leading-snug text-muted-foreground">
-            Contribuição recebida pelo WhatsApp.
-          </p>
-        </div>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M15 18l-6-6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
+        <button
+          type="button"
+          onClick={scrollNext}
+          aria-label="Próximo"
+          className="absolute -right-3 top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-white/90 text-foreground shadow-card backdrop-blur-xl transition hover:bg-card hover:scale-105 md:-right-5"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M9 6l6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </button>
       </div>
 
-      {/* IMAGE — Impacto (bottom-left, back) */}
-      <div
-        className="absolute left-0 bottom-0 w-[42%] animate-float"
-        style={{ animationDelay: "1.2s" }}
-      >
-        <div className="relative overflow-hidden rounded-[22px] border border-border bg-card shadow-card ring-1 ring-black/[0.02] -rotate-[3deg]">
-          <img
-            src={rewardAsset.url}
-            alt="Consumidora recebendo reconhecimento pela contribuição"
-            className="aspect-[9/16] w-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-medium text-foreground backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            03 · Impacto
-          </div>
+      {/* Dots & step indicator */}
+      <div className="mt-6 flex items-center justify-between px-2">
+        <div className="flex items-center gap-2">
+          {SLIDES.map((s, i) => (
+            <button
+              key={s.step}
+              type="button"
+              onClick={() => scrollTo(i)}
+              aria-label={`Ir para ${s.label}`}
+              className={`h-1.5 rounded-full transition-all ${
+                i === selected ? "w-8 bg-primary" : "w-1.5 bg-border hover:bg-muted-foreground/40"
+              }`}
+            />
+          ))}
         </div>
-
-        {/* Card — Impacto gerado */}
-        <div
-          className="absolute -left-6 -bottom-2 w-[230px] rounded-2xl border border-border bg-white/90 p-3 shadow-glow backdrop-blur-xl animate-float"
-          style={{ animationDelay: "1.6s" }}
-        >
-          <div className="mb-1 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">🚀</div>
-            <div className="text-[11px] font-semibold text-foreground">Impacto gerado</div>
-          </div>
-          <p className="text-[10px] leading-snug text-muted-foreground">
-            Sugestão transformada em oportunidade para empresas.
-          </p>
-        </div>
-      </div>
-
-      {/* IMAGE — Percepção (center, front, dominant) */}
-      <div className="absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2 animate-float">
-        <div className="relative overflow-hidden rounded-[32px] border border-border bg-card shadow-glow ring-1 ring-black/[0.02]">
-          <img
-            src={perceptionAsset.url}
-            alt="Consumidora observando produto no supermercado — momento de percepção"
-            className="aspect-[9/16] w-full object-cover"
-            loading="eager"
-          />
-          <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-medium text-foreground backdrop-blur-md">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
-            01 · Percepção
-          </div>
-          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/80 px-3 py-2 text-[10px] font-medium text-foreground backdrop-blur-md">
-            O momento exato em que uma ideia nasce.
-          </div>
-        </div>
-
-        {/* Card — Oportunidade identificada */}
-        <div
-          className="absolute -left-14 top-10 hidden w-[230px] rounded-2xl border border-border bg-white/90 p-3.5 shadow-card backdrop-blur-xl animate-float md:block"
-          style={{ animationDelay: "0.2s" }}
-        >
-          <div className="mb-1.5 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.55_0.24_295/0.12)] text-sm">💡</div>
-            <div className="text-[11px] font-semibold text-foreground">Oportunidade identificada</div>
-          </div>
-          <p className="text-[11px] leading-snug text-muted-foreground">
-            "Essa informação poderia estar mais clara na embalagem."
-          </p>
-          <div className="mt-2 flex items-center gap-1.5 text-[10px] text-primary">
-            <span className="h-1 w-1 animate-pulse rounded-full bg-primary" />
-            Capturada em segundos
-          </div>
-        </div>
-
-        {/* Card — Insight gerado */}
-        <div
-          className="absolute -right-12 bottom-12 hidden w-[220px] rounded-2xl border border-border bg-white/90 p-3 shadow-card backdrop-blur-xl animate-float md:block"
-          style={{ animationDelay: "1.0s" }}
-        >
-          <div className="mb-1 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">📊</div>
-            <div className="text-[11px] font-semibold text-foreground">Insight gerado</div>
-          </div>
-          <p className="text-[10px] leading-snug text-muted-foreground">
-            Padrão identificado entre consumidores.
-          </p>
-          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-secondary">
-            <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-primary to-[var(--color-accent-soft)]" />
-          </div>
+        <div className="text-[11px] font-medium text-muted-foreground">
+          {String(selected + 1).padStart(2, "0")} / {String(SLIDES.length).padStart(2, "0")}
         </div>
       </div>
     </div>
+  );
+}
+
+function SlideCard({ slide }: { slide: Slide }) {
+  return (
+    <article className="group relative overflow-hidden rounded-[28px] border border-border bg-card shadow-card ring-1 ring-black/[0.02] transition-all hover:shadow-glow">
+      {/* Image */}
+      <div className="relative overflow-hidden">
+        <img
+          src={slide.image}
+          alt={slide.imageAlt}
+          className="aspect-[4/5] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          loading="eager"
+          draggable={false}
+        />
+        <div className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-medium text-foreground backdrop-blur-md">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+          {slide.step} · {slide.label}
+        </div>
+        <div className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-base shadow-card backdrop-blur-md">
+          {slide.accent}
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/15 to-transparent" />
+      </div>
+
+      {/* Content */}
+      <div className="p-6">
+        <h3 className="text-xl font-semibold tracking-tight text-foreground md:text-2xl">
+          {slide.title}
+        </h3>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {slide.description}
+        </p>
+        <a
+          href={slide.cta.href}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary transition hover:gap-3"
+        >
+          {slide.cta.label}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </article>
   );
 }
