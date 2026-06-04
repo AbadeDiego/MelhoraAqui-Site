@@ -1,4 +1,5 @@
 import { WHATSAPP_URL } from "@/lib/links";
+import perceptionAsset from "@/assets/hero-perception.png.asset.json";
 import suggestionAsset from "@/assets/hero-suggestion.png.asset.json";
 import rewardAsset from "@/assets/hero-reward.png.asset.json";
 
