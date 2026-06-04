@@ -88,110 +88,123 @@ function HeroVisual() {
       {/* Ambient gradient halo */}
       <div className="absolute left-1/2 top-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,oklch(0.78_0.12_295/0.25),transparent_60%)]" />
 
-      {/* IMAGE 1 — Suggestion moment (back-left) */}
-      <div className="absolute left-0 top-4 w-[64%] animate-float">
-        <div className="relative overflow-hidden rounded-[28px] border border-border bg-card shadow-card ring-1 ring-black/[0.02]">
+      {/* IMAGE — Contribuição (top-right, back) */}
+      <div
+        className="absolute right-0 top-0 w-[42%] animate-float"
+        style={{ animationDelay: "0.4s" }}
+      >
+        <div className="relative overflow-hidden rounded-[22px] border border-border bg-card shadow-card ring-1 ring-black/[0.02] rotate-[3deg]">
           <img
             src={suggestionAsset.url}
             alt="Consumidora enviando sugestão pelo WhatsApp"
             className="aspect-[9/16] w-full object-cover"
             loading="eager"
           />
-          {/* Top label */}
-          <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-medium text-foreground backdrop-blur-md">
+          <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-medium text-foreground backdrop-blur-md">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-whatsapp)]" />
-            01 · Percepção
+            02 · Contribuição
           </div>
         </div>
 
-        {/* Floating Card 1 — Sugestão enviada */}
+        {/* Card — Sugestão enviada */}
         <div
-          className="absolute -left-6 top-24 w-[230px] rounded-2xl border border-border bg-white/85 p-3.5 shadow-card backdrop-blur-xl animate-float"
-          style={{ animationDelay: "0.4s" }}
-        >
-          <div className="mb-1.5 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.55_0.24_295/0.12)] text-sm">💡</div>
-            <div className="text-[11px] font-semibold text-foreground">Sugestão enviada</div>
-          </div>
-          <p className="text-[11px] leading-snug text-muted-foreground">
-            "Uma embalagem mais prática facilitaria o uso."
-          </p>
-          <div className="mt-2 flex items-center gap-1.5 text-[10px] text-primary">
-            <span className="h-1 w-1 animate-pulse rounded-full bg-primary" />
-            Analisando contribuição
-          </div>
-        </div>
-
-        {/* Floating Card 3 — Insight identificado */}
-        <div
-          className="absolute -bottom-4 -left-10 w-[210px] rounded-2xl border border-border bg-white/90 p-3 shadow-card backdrop-blur-xl animate-float"
-          style={{ animationDelay: "1.2s" }}
+          className="absolute -right-4 top-16 w-[210px] rounded-2xl border border-border bg-white/90 p-3 shadow-card backdrop-blur-xl animate-float"
+          style={{ animationDelay: "0.8s" }}
         >
           <div className="mb-1 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">📈</div>
-            <div className="text-[11px] font-semibold text-foreground">Insight identificado</div>
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[var(--color-accent-soft)] text-sm">✨</div>
+            <div className="text-[11px] font-semibold text-foreground">Sugestão enviada</div>
           </div>
           <p className="text-[10px] leading-snug text-muted-foreground">
-            Tendência detectada por múltiplos consumidores
+            Contribuição recebida pelo WhatsApp.
           </p>
-          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-secondary">
-            <div className="h-full w-3/4 rounded-full bg-gradient-to-r from-primary to-[var(--color-accent-soft)]" />
-          </div>
         </div>
       </div>
 
-      {/* IMAGE 2 — Reward moment (front-right) */}
+      {/* IMAGE — Impacto (bottom-left, back) */}
       <div
-        className="absolute right-0 bottom-0 w-[58%] animate-float"
-        style={{ animationDelay: "0.8s" }}
+        className="absolute left-0 bottom-0 w-[42%] animate-float"
+        style={{ animationDelay: "1.2s" }}
       >
-        <div className="relative overflow-hidden rounded-[28px] border border-border bg-card shadow-glow ring-1 ring-black/[0.02]">
+        <div className="relative overflow-hidden rounded-[22px] border border-border bg-card shadow-card ring-1 ring-black/[0.02] -rotate-[3deg]">
           <img
             src={rewardAsset.url}
-            alt="Consumidora recebendo recompensa pela contribuição"
+            alt="Consumidora recebendo reconhecimento pela contribuição"
+            className="aspect-[9/16] w-full object-cover"
+            loading="eager"
+          />
+          <div className="absolute left-2.5 top-2.5 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2 py-0.5 text-[9px] font-medium text-foreground backdrop-blur-md">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+            03 · Impacto
+          </div>
+        </div>
+
+        {/* Card — Impacto gerado */}
+        <div
+          className="absolute -left-6 -bottom-2 w-[230px] rounded-2xl border border-border bg-white/90 p-3 shadow-glow backdrop-blur-xl animate-float"
+          style={{ animationDelay: "1.6s" }}
+        >
+          <div className="mb-1 flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">🚀</div>
+            <div className="text-[11px] font-semibold text-foreground">Impacto gerado</div>
+          </div>
+          <p className="text-[10px] leading-snug text-muted-foreground">
+            Sugestão transformada em oportunidade para empresas.
+          </p>
+        </div>
+      </div>
+
+      {/* IMAGE — Percepção (center, front, dominant) */}
+      <div className="absolute left-1/2 top-1/2 w-[62%] -translate-x-1/2 -translate-y-1/2 animate-float">
+        <div className="relative overflow-hidden rounded-[32px] border border-border bg-card shadow-glow ring-1 ring-black/[0.02]">
+          <img
+            src={perceptionAsset.url}
+            alt="Consumidora observando produto no supermercado — momento de percepção"
             className="aspect-[9/16] w-full object-cover"
             loading="eager"
           />
           <div className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full bg-white/85 px-2.5 py-1 text-[10px] font-medium text-foreground backdrop-blur-md">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-            03 · Recompensa
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-primary" />
+            01 · Percepção
+          </div>
+          <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/80 px-3 py-2 text-[10px] font-medium text-foreground backdrop-blur-md">
+            O momento exato em que uma ideia nasce.
           </div>
         </div>
 
-        {/* Floating Card 2 — Contribuição aprovada */}
+        {/* Card — Oportunidade identificada */}
         <div
-          className="absolute -right-8 -top-6 w-[220px] rounded-2xl border border-border bg-white/90 p-3.5 shadow-card backdrop-blur-xl animate-float"
+          className="absolute -left-14 top-10 hidden w-[230px] rounded-2xl border border-border bg-white/90 p-3.5 shadow-card backdrop-blur-xl animate-float md:block"
           style={{ animationDelay: "0.2s" }}
         >
           <div className="mb-1.5 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[var(--color-accent-soft)] text-sm">✨</div>
-            <div className="text-[11px] font-semibold text-foreground">Contribuição aprovada</div>
-          </div>
-          <div className="flex items-baseline gap-1">
-            <span className="text-xl font-semibold text-gradient-accent">+100</span>
-            <span className="text-[11px] text-muted-foreground">pontos</span>
-          </div>
-        </div>
-
-        {/* Floating Card 4 — Reconhecimento */}
-        <div
-          className="absolute -right-6 bottom-10 w-[230px] rounded-2xl border border-border bg-white/90 p-3.5 shadow-card backdrop-blur-xl animate-float"
-          style={{ animationDelay: "1.6s" }}
-        >
-          <div className="mb-1.5 flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">🏆</div>
-            <div className="text-[11px] font-semibold text-foreground">Reconhecimento recebido</div>
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.55_0.24_295/0.12)] text-sm">💡</div>
+            <div className="text-[11px] font-semibold text-foreground">Oportunidade identificada</div>
           </div>
           <p className="text-[11px] leading-snug text-muted-foreground">
-            Sua contribuição gerou impacto real.
+            "Essa informação poderia estar mais clara na embalagem."
           </p>
+          <div className="mt-2 flex items-center gap-1.5 text-[10px] text-primary">
+            <span className="h-1 w-1 animate-pulse rounded-full bg-primary" />
+            Capturada em segundos
+          </div>
         </div>
-      </div>
 
-      {/* Connecting flow indicator */}
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div className="rounded-full bg-white/70 px-3 py-1 text-[10px] font-medium text-muted-foreground backdrop-blur-md">
-          02 · Sugestão
+        {/* Card — Insight gerado */}
+        <div
+          className="absolute -right-12 bottom-12 hidden w-[220px] rounded-2xl border border-border bg-white/90 p-3 shadow-card backdrop-blur-xl animate-float md:block"
+          style={{ animationDelay: "1.0s" }}
+        >
+          <div className="mb-1 flex items-center gap-2">
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[oklch(0.78_0.12_295/0.18)] text-sm">📊</div>
+            <div className="text-[11px] font-semibold text-foreground">Insight gerado</div>
+          </div>
+          <p className="text-[10px] leading-snug text-muted-foreground">
+            Padrão identificado entre consumidores.
+          </p>
+          <div className="mt-2 h-1 w-full overflow-hidden rounded-full bg-secondary">
+            <div className="h-full w-4/5 rounded-full bg-gradient-to-r from-primary to-[var(--color-accent-soft)]" />
+          </div>
         </div>
       </div>
     </div>
