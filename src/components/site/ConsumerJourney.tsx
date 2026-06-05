@@ -1,3 +1,4 @@
+import { Wrench, GitBranch, Trophy, Lightbulb, Coins, Users, type LucideIcon } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/links";
 
 const steps = [
@@ -8,13 +9,13 @@ const steps = [
   { n: "05", t: "Ganhe pontos por ideias aprovadas." },
 ];
 
-const benefits = [
-  "Ajude a melhorar produtos que você usa.",
-  "Participe da criação de novas versões.",
-  "Contribua para a evolução de marcas.",
-  "Receba reconhecimento pelas suas ideias.",
-  "Acumule pontos e recompensas.",
-  "Faça parte de uma comunidade inovadora.",
+const benefitCards: { n: string; title: string; subtitle: string; icon: LucideIcon }[] = [
+  { n: "01", title: "Ajude a melhorar produtos que você usa.", subtitle: "Sua opinião direta sobre o que consome.", icon: Wrench },
+  { n: "02", title: "Participe da criação de novas versões.", subtitle: "Influencie o próximo lançamento.", icon: GitBranch },
+  { n: "03", title: "Contribua para a evolução de marcas.", subtitle: "Construa o futuro das empresas.", icon: Trophy },
+  { n: "04", title: "Receba reconhecimento pelas suas ideias.", subtitle: "Destaque para contribuições relevantes.", icon: Lightbulb },
+  { n: "05", title: "Acumule pontos e recompensas.", subtitle: "Troque por benefícios exclusivos.", icon: Coins },
+  { n: "06", title: "Faça parte de uma comunidade inovadora.", subtitle: "Conecte-se com outros visionários.", icon: Users },
 ];
 
 const rewards = [
@@ -66,19 +67,89 @@ export function ConsumerJourney() {
         </div>
 
         {/* Benefícios */}
-        <div className="mt-32">
-          <h3 className="reveal text-balance text-center text-3xl font-semibold tracking-tightest md:text-5xl">
-            <span className="text-gradient">Sua experiência tem valor.</span>
-          </h3>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {benefits.map((b, i) => (
-              <div key={i} className="reveal glass rounded-2xl p-6 shadow-card transition-all hover:-translate-y-0.5 hover:bg-card">
-                <div className="mb-4 grid h-9 w-9 place-items-center rounded-xl bg-[var(--color-accent)]/10 text-xs font-medium text-[var(--color-accent)]">
-                  {String(i + 1).padStart(2, "0")}
+        <div className="mt-32" style={{ background: '#ECEAF3', padding: '56px 32px', marginLeft: '-32px', marginRight: '-32px', width: 'calc(100% + 64px)' }}>
+          <div className="mx-auto max-w-[900px]">
+            <h3
+              className="reveal text-balance text-center font-bold"
+              style={{
+                fontSize: '36px',
+                color: '#1B1B21',
+                letterSpacing: '-0.5px',
+                marginBottom: '48px',
+                lineHeight: 1.15,
+              }}
+            >
+              Sua experiência tem valor.
+            </h3>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {benefitCards.map((card, i) => (
+                <div
+                  key={i}
+                  className="reveal group relative overflow-hidden rounded-[18px] bg-white transition"
+                  style={{
+                    border: '1px solid #D9D6E5',
+                    padding: '28px 28px 32px',
+                    boxShadow: '0 8px 30px rgba(124,58,237,0.06)',
+                    transition: 'transform 0.35s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s cubic-bezier(0.34,1.56,0.64,1)',
+                  }}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.transform = 'translateY(-6px)';
+                    e.currentTarget.style.boxShadow = '0 20px 48px rgba(124,58,237,0.13)';
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.transform = 'translateY(0)';
+                    e.currentTarget.style.boxShadow = '0 8px 30px rgba(124,58,237,0.06)';
+                  }}
+                >
+                  <div
+                    className="absolute bottom-0 right-0 pointer-events-none"
+                    style={{
+                      width: '120px',
+                      height: '120px',
+                      background: 'radial-gradient(circle at 100% 100%, rgba(167,139,250,0.10), transparent 70%)',
+                    }}
+                  />
+                  <div className="relative">
+                    <div
+                      className="grid place-items-center"
+                      style={{
+                        width: '44px',
+                        height: '44px',
+                        borderRadius: '12px',
+                        background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)',
+                        boxShadow: '0 4px 14px rgba(124,58,237,0.22)',
+                        marginBottom: '16px',
+                      }}
+                    >
+                      <card.icon size={20} strokeWidth={1.5} color="#ffffff" />
+                    </div>
+                    <div
+                      className="grid place-items-center font-bold"
+                      style={{
+                        width: '36px',
+                        height: '36px',
+                        borderRadius: '9999px',
+                        background: 'rgba(124,58,237,0.12)',
+                        fontSize: '11px',
+                        color: '#7C3AED',
+                        marginBottom: '14px',
+                      }}
+                    >
+                      {card.n}
+                    </div>
+                    <h4
+                      className="font-medium"
+                      style={{ fontSize: '15px', color: '#1B1B21', marginBottom: '6px', lineHeight: 1.35 }}
+                    >
+                      {card.title}
+                    </h4>
+                    <p style={{ fontSize: '13px', color: '#5E6472', lineHeight: 1.5 }}>
+                      {card.subtitle}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-sm leading-relaxed text-foreground/90">{b}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
