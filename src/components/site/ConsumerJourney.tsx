@@ -9,13 +9,13 @@ const steps = [
   { n: "05", t: "Ganhe pontos por ideias aprovadas." },
 ];
 
-const benefits = [
-  "Ajude a melhorar produtos que você usa.",
-  "Participe da criação de novas versões.",
-  "Contribua para a evolução de marcas.",
-  "Receba reconhecimento pelas suas ideias.",
-  "Acumule pontos e recompensas.",
-  "Faça parte de uma comunidade inovadora.",
+const benefitCards: { n: string; title: string; subtitle: string; icon: LucideIcon }[] = [
+  { n: "01", title: "Ajude a melhorar produtos que você usa.", subtitle: "Sua opinião direta sobre o que consome.", icon: Wrench },
+  { n: "02", title: "Participe da criação de novas versões.", subtitle: "Influencie o próximo lançamento.", icon: GitBranch },
+  { n: "03", title: "Contribua para a evolução de marcas.", subtitle: "Construa o futuro das empresas.", icon: Trophy },
+  { n: "04", title: "Receba reconhecimento pelas suas ideias.", subtitle: "Destaque para contribuições relevantes.", icon: Lightbulb },
+  { n: "05", title: "Acumule pontos e recompensas.", subtitle: "Troque por benefícios exclusivos.", icon: Coins },
+  { n: "06", title: "Faça parte de uma comunidade inovadora.", subtitle: "Conecte-se com outros visionários.", icon: Users },
 ];
 
 const rewards = [
