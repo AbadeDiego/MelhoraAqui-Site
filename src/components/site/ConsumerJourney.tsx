@@ -154,38 +154,166 @@ export function ConsumerJourney() {
         </div>
 
         {/* Recompensas */}
-        <div className="mt-32">
-          <div className="reveal text-center">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Recompensas</p>
-            <h3 className="mt-3 text-balance text-3xl font-semibold tracking-tightest md:text-5xl">
-              <span className="text-gradient">Boas ideias merecem reconhecimento.</span>
-            </h3>
-          </div>
-          <div className="reveal mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {rewards.map((r) => (
-              <div key={r.p} className="group relative overflow-hidden rounded-2xl glass p-8 text-center shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant">
-                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[var(--color-accent)]/20 blur-2xl transition-opacity group-hover:opacity-100 opacity-60" />
-                <div className="relative">
-                  <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Pontos</div>
-                  <div className="mt-2 text-5xl font-semibold tracking-tightest text-gradient-accent">{r.p}</div>
-                  <div className="mt-4 h-px w-12 mx-auto bg-border" />
-                  <div className="mt-4 text-lg font-medium">R$ {r.v}</div>
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="reveal mt-12 text-center">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)] hover:scale-[1.02] hover:shadow-glow"
-            >
-              Quero participar
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </a>
+        <div
+          className="relative mt-32 overflow-hidden"
+          style={{
+            background: '#ECEAF3',
+            padding: '96px 32px',
+            marginLeft: '-32px',
+            marginRight: '-32px',
+            width: 'calc(100% + 64px)',
+            borderRadius: '32px',
+          }}
+        >
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(167,139,250,0.12) 0%, transparent 70%)',
+            }}
+          />
+          <div className="relative mx-auto max-w-6xl">
+            <div className="reveal text-center">
+              <p
+                style={{
+                  color: '#8B5CF6',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.2em',
+                  fontSize: '11px',
+                  fontWeight: 600,
+                }}
+              >
+                Recompensas
+              </p>
+              <h3
+                className="mt-4 text-balance"
+                style={{
+                  color: '#1B1B21',
+                  fontWeight: 800,
+                  fontSize: 'clamp(2rem, 4vw, 3rem)',
+                  letterSpacing: '-0.02em',
+                  lineHeight: 1.1,
+                }}
+              >
+                Boas ideias merecem reconhecimento.
+              </h3>
+            </div>
+
+            <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {rewards.map((r, i) => {
+                const isPopular = r.p === 400;
+                return (
+                  <div
+                    key={r.p}
+                    className="reward-card group relative cursor-pointer overflow-hidden bg-white text-center"
+                    style={{
+                      borderRadius: '24px',
+                      border: '1px solid #D9D6E5',
+                      padding: '36px 24px',
+                      boxShadow: '0 8px 30px rgba(124,58,237,0.06)',
+                      transition: 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+                      animation: `reward-rise 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both`,
+                      animationDelay: `${i * 100}ms`,
+                    }}
+                  >
+                    <div
+                      aria-hidden
+                      className="reward-glow pointer-events-none absolute inset-0"
+                      style={{
+                        background:
+                          'linear-gradient(135deg, rgba(124,58,237,0.07) 0%, rgba(167,139,250,0.07) 100%)',
+                        opacity: 0,
+                        transition: 'opacity 0.4s ease',
+                      }}
+                    />
+                    {isPopular && (
+                      <span
+                        className="absolute"
+                        style={{
+                          top: '14px',
+                          right: '14px',
+                          background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)',
+                          color: '#FFFFFF',
+                          borderRadius: '100px',
+                          fontSize: '10px',
+                          fontWeight: 600,
+                          letterSpacing: '0.05em',
+                          padding: '5px 10px',
+                          boxShadow: '0 4px 14px rgba(124,58,237,0.30)',
+                        }}
+                      >
+                        Mais popular
+                      </span>
+                    )}
+                    <div className="relative">
+                      <div
+                        style={{
+                          textTransform: 'uppercase',
+                          color: '#8B5CF6',
+                          letterSpacing: '0.15em',
+                          fontSize: '10px',
+                          fontWeight: 600,
+                        }}
+                      >
+                        Pontos
+                      </div>
+                      <div
+                        className="mt-3"
+                        style={{
+                          fontWeight: 800,
+                          fontSize: 'clamp(3rem, 5vw, 4rem)',
+                          lineHeight: 1,
+                          letterSpacing: '-0.04em',
+                          background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)',
+                          WebkitBackgroundClip: 'text',
+                          backgroundClip: 'text',
+                          WebkitTextFillColor: 'transparent',
+                        }}
+                      >
+                        {r.p}
+                      </div>
+                      <div
+                        className="mx-auto mt-5"
+                        style={{ width: '40px', height: '1px', background: '#D9D6E5' }}
+                      />
+                      <div
+                        className="mt-5"
+                        style={{ color: '#1B1B21', fontWeight: 600, fontSize: '1rem' }}
+                      >
+                        R$ {r.v}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="reveal mt-14 text-center">
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="reward-cta group inline-flex cursor-pointer items-center gap-2"
+                style={{
+                  background: 'linear-gradient(135deg, #7C3AED 0%, #8B5CF6 100%)',
+                  borderRadius: '100px',
+                  padding: '16px 40px',
+                  fontWeight: 600,
+                  fontSize: '1rem',
+                  color: '#FFFFFF',
+                  transition: 'all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)',
+                }}
+              >
+                Quero participar
+                <span
+                  className="reward-cta-arrow"
+                  style={{ transition: 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)' }}
+                >
+                  →
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
