@@ -203,10 +203,11 @@ export function ConsumerJourney() {
             <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
               {rewards.map((r, i) => {
                 const isPopular = r.p === 400;
+                const delay = 150 + i * 100;
                 return (
                   <div
                     key={r.p}
-                    className="reward-card group relative cursor-pointer overflow-hidden bg-white text-center"
+                    className="reward-card group relative cursor-pointer bg-white text-center"
                     style={{
                       borderRadius: '24px',
                       border: '1px solid #D9D6E5',
@@ -214,13 +215,14 @@ export function ConsumerJourney() {
                       boxShadow: '0 8px 30px rgba(124,58,237,0.06)',
                       transition: 'all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
                       animation: `reward-rise 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) both`,
-                      animationDelay: `${i * 100}ms`,
+                      animationDelay: `${delay}ms`,
                     }}
                   >
                     <div
                       aria-hidden
                       className="reward-glow pointer-events-none absolute inset-0"
                       style={{
+                        borderRadius: '24px',
                         background:
                           'linear-gradient(135deg, rgba(124,58,237,0.07) 0%, rgba(167,139,250,0.07) 100%)',
                         opacity: 0,
@@ -231,16 +233,20 @@ export function ConsumerJourney() {
                       <span
                         className="absolute"
                         style={{
-                          top: '14px',
-                          right: '14px',
+                          top: '-12px',
+                          left: '50%',
+                          transform: 'translateX(-50%)',
                           background: 'linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%)',
                           color: '#FFFFFF',
                           borderRadius: '100px',
                           fontSize: '10px',
                           fontWeight: 600,
-                          letterSpacing: '0.05em',
-                          padding: '5px 10px',
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          padding: '6px 14px',
+                          whiteSpace: 'nowrap',
                           boxShadow: '0 4px 14px rgba(124,58,237,0.30)',
+                          zIndex: 2,
                         }}
                       >
                         Mais popular
@@ -269,6 +275,7 @@ export function ConsumerJourney() {
                           WebkitBackgroundClip: 'text',
                           backgroundClip: 'text',
                           WebkitTextFillColor: 'transparent',
+                          color: 'transparent',
                         }}
                       >
                         {r.p}
@@ -279,7 +286,7 @@ export function ConsumerJourney() {
                       />
                       <div
                         className="mt-5"
-                        style={{ color: '#1B1B21', fontWeight: 600, fontSize: '1rem' }}
+                        style={{ color: '#1B1B21', fontWeight: 600, fontSize: '15px' }}
                       >
                         R$ {r.v}
                       </div>
