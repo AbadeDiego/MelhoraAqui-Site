@@ -234,10 +234,12 @@
 }
 .reward-card:hover .reward-glow { opacity: 1; }
 
+.reward-cta {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
 .reward-cta:hover {
-  transform: scale(1.04);
+  transform: scale(1.05);
   box-shadow: 0 12px 40px rgba(124,58,237,0.35);
-  background: #6D28D9 !important;
 }
 .reward-cta:hover .reward-cta-arrow { transform: translateX(4px); }
 
