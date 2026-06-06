@@ -1,12 +1,14 @@
 import { WHATSAPP_URL } from "@/lib/links";
+import { TrendingUp, Eye, Target, Lightbulb, Database, Trophy, type LucideIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
 
-const benefits = [
-  { t: "Inteligência de Mercado", d: "Descubra necessidades reais antes da concorrência." },
-  { t: "Predição de Tendências", d: "Identifique padrões emergentes antes que se tornem óbvios." },
-  { t: "Radar de Oportunidades", d: "Mapeie melhorias com potencial de impacto." },
-  { t: "Inovação Contínua", d: "Receba insights constantemente." },
-  { t: "Dados Reais", d: "Baseados em experiências reais de consumidores." },
-  { t: "Vantagem Competitiva", d: "Antecipe movimentos do mercado." },
+const benefits: { t: string; d: string; icon: LucideIcon }[] = [
+  { t: "Inteligência de Mercado", d: "Descubra necessidades reais antes da concorrência.", icon: TrendingUp },
+  { t: "Predição de Tendências", d: "Identifique padrões emergentes antes que se tornem óbvios.", icon: Eye },
+  { t: "Radar de Oportunidades", d: "Mapeie melhorias com potencial de impacto.", icon: Target },
+  { t: "Inovação Contínua", d: "Receba insights constantemente.", icon: Lightbulb },
+  { t: "Dados Reais", d: "Baseados em experiências reais de consumidores.", icon: Database },
+  { t: "Vantagem Competitiva", d: "Antecipe movimentos do mercado.", icon: Trophy },
 ];
 
 const storySteps = [
@@ -28,6 +30,27 @@ const somos = [
 ];
 
 export function EnterpriseJourney() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    const cards = grid.querySelectorAll<HTMLElement>(".enterprise-card-reveal");
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -40px 0px" }
+    );
+    cards.forEach((c) => observer.observe(c));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <section id="empresa" className="relative px-6 py-24 md:py-36">
       <div className="absolute inset-0 bg-hero-glow opacity-40 pointer-events-none" />
@@ -47,17 +70,50 @@ export function EnterpriseJourney() {
           </p>
         </div>
 
-        <div className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {benefits.map((b, i) => (
-            <div key={b.t} className="reveal group relative overflow-hidden rounded-2xl glass p-7 shadow-card transition-all hover:-translate-y-1 hover:shadow-elegant">
-              <div className="absolute right-0 top-0 h-24 w-24 -translate-y-8 translate-x-8 rounded-full bg-[var(--color-accent)]/10 blur-2xl opacity-0 transition-opacity group-hover:opacity-100" />
-              <div className="relative">
-                <div className="text-xs text-muted-foreground">{String(i + 1).padStart(2, "0")}</div>
-                <h4 className="mt-3 text-lg font-semibold tracking-tight">{b.t}</h4>
-                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{b.d}</p>
+        <div
+          ref={gridRef}
+          className="relative mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          style={{ padding: "56px 32px", background: "#ECEAF3" }}
+        >
+          <div
+            className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
+            style={{
+              width: "120%",
+              height: "60%",
+              background: "radial-gradient(ellipse 60% 40% at 50% 0%, rgba(167,139,250,0.13) 0%, transparent 70%)",
+            }}
+          />
+          {benefits.map((b, i) => {
+            const Icon = b.icon;
+            return (
+              <div
+                key={b.t}
+                className="enterprise-card-reveal enterprise-card group relative overflow-hidden rounded-[20px] border border-[#D9D6E5] bg-white p-7 transition-all duration-[400ms] ease-[cubic-bezier(0.25,0.46,0.45,0.94)] hover:-translate-y-[6px] hover:border-[#C4B5FD] hover:shadow-[0_20px_60px_rgba(124,58,237,0.13)]"
+                style={{ transitionDelay: `${100 + i * 90}ms`, boxShadow: "0 8px 30px rgba(124,58,237,0.06)" }}
+              >
+                <div className="relative z-10">
+                  <div
+                    className="mb-[14px] flex h-9 w-9 items-center justify-center rounded-[10px]"
+                    style={{ background: "linear-gradient(135deg, rgba(124,58,237,0.10), rgba(167,139,250,0.12))" }}
+                  >
+                    <Icon size={18} color="#7C3AED" strokeWidth={2} />
+                  </div>
+                  <div
+                    className="mb-[14px] text-[11px] font-semibold uppercase"
+                    style={{ color: "#8B5CF6", letterSpacing: "0.15em" }}
+                  >
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h4 className="text-[16px] font-bold" style={{ color: "#1B1B21" }}>
+                    {b.t}
+                  </h4>
+                  <p className="mt-2 text-[13px] leading-[1.6]" style={{ color: "#5E6472" }}>
+                    {b.d}
+                  </p>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Storytelling */}
