@@ -1,6 +1,6 @@
 import { WHATSAPP_URL } from "@/lib/links";
 import { TrendingUp, Eye, Target, Lightbulb, Database, Trophy, type LucideIcon } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const benefits: { t: string; d: string; icon: LucideIcon }[] = [
   { t: "Inteligência de Mercado", d: "Descubra necessidades reais antes da concorrência.", icon: TrendingUp },
