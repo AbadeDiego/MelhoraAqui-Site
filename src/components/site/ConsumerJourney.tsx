@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Wrench, GitBranch, Trophy, Lightbulb, Coins, Users, type LucideIcon } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/links";
 
@@ -45,26 +46,8 @@ export function ConsumerJourney() {
         </div>
 
         {/* Como funciona */}
-        <div id="como-funciona" className="mt-24 grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="reveal">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Como funciona</p>
-            <h3 className="mt-3 text-3xl font-semibold tracking-tightest md:text-5xl">
-              Leva menos de <span className="text-gradient-accent">30 segundos</span>.
-            </h3>
-            <ol className="mt-10 space-y-5">
-              {steps.map((s) => (
-                <li key={s.n} className="flex items-start gap-4">
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full glass text-xs font-medium">
-                    {s.n}
-                  </span>
-                  <span className="text-base text-foreground/90 md:text-lg">{s.t}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <ComoFunciona />
 
-          <WhatsappPreview />
-        </div>
 
         {/* Benefícios */}
         <div className="mt-32" style={{ background: '#ECEAF3', padding: '56px 32px', marginLeft: '-32px', marginRight: '-32px', width: 'calc(100% + 64px)' }}>
@@ -328,27 +311,281 @@ export function ConsumerJourney() {
   );
 }
 
-function WhatsappPreview() {
+function ComoFunciona() {
+  const [active, setActive] = useState(0);
+  const [inView, setInView] = useState(false);
+  const [visibleMsgs, setVisibleMsgs] = useState<number[]>([]);
+  const [showTyping, setShowTyping] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  useEffect(() => {
+    const el = rootRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const startCycle = () => {
+    if (intervalRef.current) clearInterval(intervalRef.current);
+    intervalRef.current = setInterval(() => {
+      setActive((a) => (a + 1) % steps.length);
+    }, 2000);
+  };
+
+  useEffect(() => {
+    if (!inView) return;
+    startCycle();
+    return () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+  }, [inView]);
+
+  useEffect(() => {
+    if (!inView) return;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const schedule = (delay: number, fn: () => void) => timers.push(setTimeout(fn, delay));
+    schedule(800, () => setVisibleMsgs((m) => [...m, 1]));
+    schedule(1400, () => setVisibleMsgs((m) => [...m, 2]));
+    schedule(1900, () => setVisibleMsgs((m) => [...m, 3]));
+    schedule(2500, () => setShowTyping(true));
+    schedule(3200, () => {
+      setShowTyping(false);
+      setVisibleMsgs((m) => [...m, 4]);
+    });
+    schedule(4000, () => setVisibleMsgs((m) => [...m, 5]));
+    return () => timers.forEach(clearTimeout);
+  }, [inView]);
+
+  const handleStepClick = (i: number) => {
+    setActive(i);
+    startCycle();
+  };
+
   return (
-    <div className="reveal relative mx-auto w-full max-w-sm">
-      <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-[var(--color-accent)]/20 to-[var(--color-accent-soft)]/15 blur-2xl" />
-      <div className="relative rounded-[2.5rem] glass-strong p-3 shadow-elegant">
-        <div className="rounded-[2rem] bg-card p-5">
-          <div className="flex items-center gap-3 border-b border-border pb-4">
-            <div className="grid h-10 w-10 place-items-center rounded-full bg-[var(--color-accent)]/15 text-sm">
-              ✨
-            </div>
-            <div>
-              <div className="text-sm font-medium">MelhoraAqui</div>
-              <div className="text-[10px] text-[var(--color-whatsapp)]">online</div>
-            </div>
+    <div
+      id="como-funciona"
+      ref={rootRef}
+      className="relative mt-24 overflow-hidden"
+      style={{
+        background: '#ECEAF3',
+        padding: '64px 36px',
+        marginLeft: '-32px',
+        marginRight: '-32px',
+        width: 'calc(100% + 64px)',
+        borderRadius: '32px',
+      }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            'radial-gradient(ellipse 50% 50% at 100% 0%, rgba(167,139,250,0.16) 0%, transparent 70%)',
+        }}
+      />
+      <div
+        className="relative mx-auto grid max-w-5xl items-center gap-12"
+        style={{ gridTemplateColumns: '1fr', }}
+      >
+        <div className="grid items-center gap-12 lg:[grid-template-columns:1fr_1fr]">
+          {/* LEFT */}
+          <div>
+            <p
+              style={{
+                color: '#8B5CF6',
+                textTransform: 'uppercase',
+                letterSpacing: '0.2em',
+                fontSize: '11px',
+                fontWeight: 600,
+                marginBottom: '16px',
+                opacity: inView ? 1 : 0,
+                transition: 'opacity 0.6s ease',
+                transitionDelay: '100ms',
+              }}
+            >
+              Como funciona
+            </p>
+            <h3
+              style={{
+                fontSize: 'clamp(1.8rem, 3vw, 2.4rem)',
+                fontWeight: 800,
+                color: '#1B1B21',
+                lineHeight: 1.18,
+                marginBottom: '40px',
+                letterSpacing: '-0.02em',
+                opacity: inView ? 1 : 0,
+                transform: inView ? 'translateY(0)' : 'translateY(14px)',
+                transition: 'opacity 0.6s ease, transform 0.6s ease',
+                transitionDelay: '200ms',
+              }}
+            >
+              Leva menos de{' '}
+              <span
+                style={{
+                  background: 'linear-gradient(135deg, #7C3AED, #A78BFA)',
+                  WebkitBackgroundClip: 'text',
+                  backgroundClip: 'text',
+                  WebkitTextFillColor: 'transparent',
+                  color: 'transparent',
+                }}
+              >
+                30 segundos.
+              </span>
+            </h3>
+            <ul className="flex flex-col gap-1">
+              {steps.map((s, i) => {
+                const isActive = i === active;
+                return (
+                  <li
+                    key={s.n}
+                    onClick={() => handleStepClick(i)}
+                    className="step-row cursor-pointer"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      gap: '16px',
+                      padding: '14px 16px',
+                      borderRadius: '14px',
+                      background: isActive ? '#FFFFFF' : 'transparent',
+                      boxShadow: isActive ? '0 4px 20px rgba(124,58,237,0.09)' : 'none',
+                      transition: 'background 0.3s ease, box-shadow 0.3s ease, opacity 0.5s ease, transform 0.5s ease',
+                      opacity: inView ? 1 : 0,
+                      transform: inView ? 'translateX(0)' : 'translateX(-12px)',
+                      transitionDelay: `${300 + i * 100}ms`,
+                    }}
+                  >
+                    <span
+                      className="grid shrink-0 place-items-center"
+                      style={{
+                        width: '28px',
+                        height: '28px',
+                        borderRadius: '50%',
+                        fontSize: '11px',
+                        fontWeight: 700,
+                        background: isActive
+                          ? 'linear-gradient(135deg, #7C3AED, #A78BFA)'
+                          : 'rgba(124,58,237,0.08)',
+                        color: isActive ? '#FFFFFF' : '#8B5CF6',
+                        transition: 'background 0.3s ease, color 0.3s ease',
+                      }}
+                    >
+                      {s.n}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '14px',
+                        lineHeight: 1.5,
+                        color: isActive ? '#1B1B21' : '#5E6472',
+                        fontWeight: isActive ? 600 : 500,
+                        transition: 'color 0.3s ease',
+                      }}
+                    >
+                      {s.t}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
-          <div className="mt-4 space-y-3">
-            <Bubble side="left">Olá! Tem alguma ideia hoje?</Bubble>
-            <Bubble side="right">📷 Foto enviada</Bubble>
-            <Bubble side="right">A embalagem podia ser reciclável e abrir mais fácil.</Bubble>
-            <Bubble side="left">Recebido. Analisando com IA…</Bubble>
-            <Bubble side="left" accent>+ 25 pontos ◆ Ideia aprovada</Bubble>
+
+          {/* RIGHT - Chat mockup */}
+          <div
+            style={{
+              opacity: inView ? 1 : 0,
+              transform: inView ? 'translateY(0) scale(1)' : 'translateY(20px) scale(0.97)',
+              transition: 'opacity 0.7s ease, transform 0.7s ease',
+              transitionDelay: '350ms',
+            }}
+          >
+            <div
+              style={{
+                background: '#FFFFFF',
+                border: '1px solid #D9D6E5',
+                borderRadius: '24px',
+                padding: '20px',
+                boxShadow: '0 20px 60px rgba(124,58,237,0.13)',
+                maxWidth: '300px',
+                margin: '0 auto',
+              }}
+            >
+              {/* Header */}
+              <div className="flex items-center gap-3" style={{ paddingBottom: '14px', borderBottom: '1px solid #F0EEF8', marginBottom: '16px' }}>
+                <div
+                  className="grid place-items-center"
+                  style={{
+                    width: '36px',
+                    height: '36px',
+                    borderRadius: '50%',
+                    background: 'linear-gradient(135deg, #7C3AED, #A78BFA)',
+                    color: '#fff',
+                    fontSize: '14px',
+                  }}
+                >
+                  ✦
+                </div>
+                <div className="flex-1">
+                  <div style={{ fontSize: '13px', fontWeight: 700, color: '#1B1B21' }}>MelhoraAqui</div>
+                  <div style={{ fontSize: '11px', color: '#7C3AED', fontWeight: 500 }}>online</div>
+                </div>
+                <span
+                  style={{
+                    width: '7px',
+                    height: '7px',
+                    borderRadius: '50%',
+                    background: '#4CAF50',
+                    boxShadow: '0 0 0 2px rgba(76,175,80,0.2)',
+                  }}
+                />
+              </div>
+
+              {/* Messages */}
+              <div className="flex flex-col gap-2">
+                <ChatMsg show={visibleMsgs.includes(1)} variant="received">
+                  Olá! Tem alguma ideia hoje? 💡
+                </ChatMsg>
+                <ChatMsg show={visibleMsgs.includes(2)} variant="sent">
+                  📸 Foto enviada
+                </ChatMsg>
+                <ChatMsg show={visibleMsgs.includes(3)} variant="sent">
+                  A embalagem poderia ser reciclável e abrir mais fácil.
+                </ChatMsg>
+                {showTyping && (
+                  <div
+                    className="flex items-center gap-1"
+                    style={{
+                      background: '#F4F3F8',
+                      padding: '10px 13px',
+                      borderRadius: '16px',
+                      borderBottomLeftRadius: '4px',
+                      alignSelf: 'flex-start',
+                      animation: 'fade-in 0.3s ease',
+                    }}
+                  >
+                    <span className="typing-dot" style={{ animationDelay: '0s' }} />
+                    <span className="typing-dot" style={{ animationDelay: '0.15s' }} />
+                    <span className="typing-dot" style={{ animationDelay: '0.3s' }} />
+                  </div>
+                )}
+                <ChatMsg show={visibleMsgs.includes(4)} variant="system">
+                  Recebido. Analisando com IA...
+                </ChatMsg>
+                <ChatMsg show={visibleMsgs.includes(5)} variant="reward">
+                  ✦ +25 pontos — Ideia aprovada!
+                </ChatMsg>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -356,23 +593,61 @@ function WhatsappPreview() {
   );
 }
 
-function Bubble({
-  children, side, accent,
-}: { children: React.ReactNode; side: "left" | "right"; accent?: boolean }) {
-  const isRight = side === "right";
-  return (
-    <div className={`flex ${isRight ? "justify-end" : "justify-start"}`}>
-      <div
-        className={`max-w-[80%] rounded-2xl px-3.5 py-2 text-xs leading-relaxed ${
-          isRight
-            ? "bg-[var(--color-whatsapp)] text-[var(--color-whatsapp-foreground)]"
-            : accent
-              ? "bg-gradient-to-br from-[var(--color-accent)]/15 to-[var(--color-accent-soft)]/15 text-foreground border border-[var(--color-accent)]/20"
-              : "bg-muted text-foreground/90"
-        }`}
-      >
-        {children}
-      </div>
-    </div>
-  );
+function ChatMsg({
+  show,
+  variant,
+  children,
+}: {
+  show: boolean;
+  variant: 'received' | 'sent' | 'system' | 'reward';
+  children: React.ReactNode;
+}) {
+  const base: React.CSSProperties = {
+    fontSize: '12px',
+    fontWeight: 500,
+    lineHeight: 1.5,
+    borderRadius: '16px',
+    padding: '9px 13px',
+    maxWidth: '80%',
+    opacity: show ? 1 : 0,
+    transform: show ? 'translateY(0)' : 'translateY(6px)',
+    transition: 'opacity 0.4s ease, transform 0.4s ease',
+  };
+  const variants: Record<string, React.CSSProperties> = {
+    received: {
+      background: '#F4F3F8',
+      color: '#1B1B21',
+      alignSelf: 'flex-start',
+      borderBottomLeftRadius: '4px',
+    },
+    sent: {
+      background: 'linear-gradient(135deg, #7C3AED, #8B5CF6)',
+      color: '#fff',
+      alignSelf: 'flex-end',
+      borderBottomRightRadius: '4px',
+    },
+    system: {
+      background: 'rgba(124,58,237,0.08)',
+      color: '#7C3AED',
+      fontSize: '11px',
+      fontWeight: 600,
+      borderRadius: '10px',
+      alignSelf: 'flex-start',
+    },
+    reward: {
+      background: 'linear-gradient(135deg, rgba(124,58,237,0.10), rgba(167,139,250,0.12))',
+      color: '#7C3AED',
+      fontSize: '11px',
+      fontWeight: 700,
+      borderRadius: '10px',
+      alignSelf: 'flex-start',
+    },
+  };
+  if (!show && variant !== 'received') {
+    // still render to preserve layout? Hide entirely to avoid empty space
+    return null;
+  }
+  if (!show) return null;
+  return <div style={{ ...base, ...variants[variant] }}>{children}</div>;
 }
+
