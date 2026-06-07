@@ -111,56 +111,7 @@ export function EnterpriseJourney() {
 
         <ValueProposition />
 
-        {/* Diferencial */}
-        <div className="mt-32">
-          <h3 className="reveal text-balance text-center text-3xl font-semibold tracking-tightest md:text-5xl">
-            <span className="text-gradient">Não coletamos opiniões.</span>
-            <br />
-            <span className="text-gradient-accent">Capturamos sinais do futuro.</span>
-          </h3>
-
-          <div className="reveal mt-14 grid gap-5 lg:grid-cols-2">
-            <div className="rounded-3xl glass p-8 md:p-10">
-              <div className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Não somos</div>
-              <ul className="mt-6 space-y-3">
-                {naoSomos.map((x) => (
-                  <li key={x} className="flex items-center gap-3 text-muted-foreground">
-                    <span className="text-base text-destructive">✕</span>
-                    <span className="line-through decoration-border">{x}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="relative overflow-hidden rounded-3xl glass p-8 md:p-10">
-              <div className="absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[var(--color-accent)]/20 blur-3xl" />
-              <div className="relative">
-                <div className="text-xs uppercase tracking-[0.2em] text-[var(--color-accent)]">Somos</div>
-                <ul className="mt-6 space-y-3">
-                  {somos.map((x) => (
-                    <li key={x} className="flex items-center gap-3">
-                      <span className="text-base text-[var(--color-accent)]">✓</span>
-                      <span className="font-medium">{x}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div className="reveal mt-12 text-center">
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:bg-[var(--color-accent-hover)] hover:shadow-glow"
-            >
-              Falar com nosso time
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none">
-                <path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
-            </a>
-          </div>
-        </div>
+        <Differential />
       </div>
     </section>
   );
