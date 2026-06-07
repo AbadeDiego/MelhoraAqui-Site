@@ -116,23 +116,7 @@ export function EnterpriseJourney() {
           })}
         </div>
 
-        {/* Storytelling */}
-        <div className="mt-32 text-center">
-          <h3 className="reveal text-balance text-3xl font-semibold tracking-tightest md:text-5xl">
-            <span className="text-gradient">Cada sugestão é um sinal.</span>
-          </h3>
-          <div className="mx-auto mt-12 max-w-2xl space-y-5">
-            {storySteps.map((s, i) => (
-              <p
-                key={i}
-                className="reveal text-lg text-muted-foreground md:text-2xl"
-                style={{ opacity: 1 - i * 0.05 }}
-              >
-                {s}
-              </p>
-            ))}
-          </div>
-        </div>
+        <ValueProposition />
 
         {/* Diferencial */}
         <div className="mt-32">
