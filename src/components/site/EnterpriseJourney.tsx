@@ -326,3 +326,219 @@ function ValueProposition() {
     </div>
   );
 }
+
+function Differential() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const fade = (delay: number, x = 0, y = 0): React.CSSProperties => ({
+    opacity: inView ? 1 : 0,
+    transform: inView ? "translate(0,0)" : `translate(${x}px, ${y}px)`,
+    transition: `opacity 0.5s ease ${delay}ms, transform 0.5s ease ${delay}ms`,
+  });
+
+  const gradientText: React.CSSProperties = {
+    background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    color: "transparent",
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="relative mt-32 overflow-hidden"
+      style={{
+        background: "#ECEAF3",
+        padding: "80px 40px",
+        borderRadius: "32px",
+        marginLeft: "-32px",
+        marginRight: "-32px",
+        width: "calc(100% + 64px)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse 55% 40% at 50% 0%, rgba(167,139,250,0.14) 0%, transparent 70%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-5xl">
+        <h3
+          className="text-balance text-center"
+          style={{
+            fontSize: "clamp(1.7rem, 3.2vw, 2.5rem)",
+            fontWeight: 800,
+            color: "#1B1B21",
+            lineHeight: 1.18,
+            letterSpacing: "-0.02em",
+            marginBottom: "48px",
+          }}
+        >
+          <span style={fade(100, 0, 14)} className="inline-block">
+            Não coletamos opiniões.
+          </span>
+          <br />
+          <span style={{ ...fade(220, 0, 14), ...gradientText }} className="inline-block">
+            Capturamos sinais do futuro.
+          </span>
+        </h3>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <ComparisonCard
+            tag="Não somos"
+            tagColor="#E57373"
+            items={naoSomos}
+            inView={inView}
+            cardDelay={380}
+            itemBaseDelay={600}
+            itemStep={90}
+            slideFrom={-8}
+            iconSymbol="✕"
+            iconBg="rgba(229,115,115,0.12)"
+            iconColor="#E57373"
+            textColor="#5E6472"
+            textWeight={500}
+          />
+          <ComparisonCard
+            tag="Somos"
+            tagColor="#8B5CF6"
+            items={somos}
+            inView={inView}
+            cardDelay={500}
+            itemBaseDelay={650}
+            itemStep={80}
+            slideFrom={8}
+            iconSymbol="✓"
+            iconBg="linear-gradient(135deg, rgba(124,58,237,0.12), rgba(167,139,250,0.14))"
+            iconColor="#7C3AED"
+            textColor="#1B1B21"
+            textWeight={600}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ComparisonCard({
+  tag,
+  tagColor,
+  items,
+  inView,
+  cardDelay,
+  itemBaseDelay,
+  itemStep,
+  slideFrom,
+  iconSymbol,
+  iconBg,
+  iconColor,
+  textColor,
+  textWeight,
+}: {
+  tag: string;
+  tagColor: string;
+  items: string[];
+  inView: boolean;
+  cardDelay: number;
+  itemBaseDelay: number;
+  itemStep: number;
+  slideFrom: number;
+  iconSymbol: string;
+  iconBg: string;
+  iconColor: string;
+  textColor: string;
+  textWeight: number;
+}) {
+  const [hover, setHover] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        background: "#FFFFFF",
+        border: `1px solid ${hover ? "#C4B5FD" : "#D9D6E5"}`,
+        borderRadius: "20px",
+        padding: "32px 28px",
+        boxShadow: hover ? "0 16px 50px rgba(124,58,237,0.11)" : "0 8px 30px rgba(124,58,237,0.06)",
+        transition: "all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        opacity: inView ? 1 : 0,
+        transform: inView ? "translateY(0)" : "translateY(18px)",
+        transitionDelay: `${cardDelay}ms`,
+      }}
+    >
+      <div
+        style={{
+          fontSize: "10px",
+          fontWeight: 600,
+          letterSpacing: "0.18em",
+          textTransform: "uppercase",
+          color: tagColor,
+          marginBottom: "24px",
+        }}
+      >
+        {tag}
+      </div>
+      <ul>
+        {items.map((x, i) => {
+          const delay = itemBaseDelay + i * itemStep;
+          const isLast = i === items.length - 1;
+          return (
+            <li
+              key={x}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "12px",
+                padding: "10px 0",
+                borderBottom: isLast ? "none" : "1px solid #F0EEF8",
+                opacity: inView ? 1 : 0,
+                transform: inView ? "translateX(0)" : `translateX(${slideFrom}px)`,
+                transition: `opacity 0.4s ease ${delay}ms, transform 0.4s ease ${delay}ms`,
+              }}
+            >
+              <span
+                style={{
+                  width: "22px",
+                  height: "22px",
+                  borderRadius: "50%",
+                  background: iconBg,
+                  color: iconColor,
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  flexShrink: 0,
+                }}
+              >
+                {iconSymbol}
+              </span>
+              <span style={{ fontSize: "14px", color: textColor, fontWeight: textWeight }}>{x}</span>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
