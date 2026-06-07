@@ -1,4 +1,4 @@
-import { WHATSAPP_URL } from "@/lib/links";
+// WHATSAPP_URL removed (CTA no longer used)
 import { TrendingUp, Eye, Target, Lightbulb, Database, Trophy, type LucideIcon } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
