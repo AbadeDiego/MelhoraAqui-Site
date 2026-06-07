@@ -15,7 +15,6 @@ const benefits: { t: string; d: string; icon: LucideIcon }[] = [
 const naoSomos = ["SAC", "Site de reclamações", "Pesquisa tradicional", "Programa de cashback"];
 const somos = [
   "Inteligência coletiva",
-  "Inteligência artificial",
   "Inovação orientada por dados",
   "Tendências emergentes",
   "Inteligência competitiva",
