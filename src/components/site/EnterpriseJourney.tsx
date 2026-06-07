@@ -165,3 +165,214 @@ export function EnterpriseJourney() {
     </section>
   );
 }
+
+const metrics = [
+  { value: 3, suffix: "x", label: "mais rápido para identificar tendências" },
+  { value: 80, suffix: "%", label: "de redução em decisões sem dados" },
+  { value: 200, suffix: "+", label: "empresas já antecipando o mercado" },
+];
+
+const valueLines: { parts: { text: string; bold?: boolean }[] }[] = [
+  { parts: [{ text: "Sua equipe para de " }, { text: "adivinhar", bold: true }, { text: " o que o cliente quer." }] },
+  { parts: [{ text: "Seus produtos evoluem com base em " }, { text: "evidências reais", bold: true }, { text: "." }] },
+  { parts: [{ text: "Suas decisões chegam " }, { text: "antes da concorrência", bold: true }, { text: " agir." }] },
+  { parts: [{ text: "Seu negócio cresce com a " }, { text: "inteligência do mercado", bold: true }, { text: "." }] },
+];
+
+function ValueProposition() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  const [counts, setCounts] = useState<number[]>(metrics.map(() => 0));
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!inView) return;
+    const start = performance.now();
+    const duration = 900;
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      setCounts(metrics.map((m) => Math.round(m.value * eased)));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [inView]);
+
+  const fadeStyle = (delay: number, translate = 0): React.CSSProperties => ({
+    opacity: inView ? 1 : 0,
+    transform: inView ? "translateY(0)" : `translateY(${translate}px)`,
+    transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
+  });
+
+  const gradientText: React.CSSProperties = {
+    background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
+    WebkitBackgroundClip: "text",
+    backgroundClip: "text",
+    WebkitTextFillColor: "transparent",
+    color: "transparent",
+  };
+
+  return (
+    <div
+      ref={ref}
+      className="relative mt-32 overflow-hidden"
+      style={{
+        background: "#ECEAF3",
+        padding: "80px 40px",
+        borderRadius: "32px",
+        marginLeft: "-32px",
+        marginRight: "-32px",
+        width: "calc(100% + 64px)",
+      }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background: "radial-gradient(ellipse 55% 45% at 50% 0%, rgba(167,139,250,0.15) 0%, transparent 70%)",
+        }}
+      />
+      <div className="relative mx-auto max-w-3xl text-center">
+        <div
+          style={{
+            ...fadeStyle(100),
+            color: "#8B5CF6",
+            fontSize: "11px",
+            fontWeight: 600,
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            marginBottom: "20px",
+          }}
+        >
+          Para a sua empresa
+        </div>
+        <h3
+          style={{
+            ...fadeStyle(200, 16),
+            fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
+            fontWeight: 800,
+            color: "#1B1B21",
+            lineHeight: 1.18,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Transforme a voz do cliente em <span style={gradientText}>vantagem de negócio.</span>
+        </h3>
+        <p
+          style={{
+            ...fadeStyle(350),
+            fontSize: "15px",
+            color: "#5E6472",
+            lineHeight: 1.75,
+            maxWidth: "480px",
+            margin: "24px auto 56px",
+          }}
+        >
+          Chega de tomar decisões no escuro. Com dados reais de quem usa seu produto, você age com precisão — e chega primeiro.
+        </p>
+
+        <div
+          style={{
+            ...fadeStyle(500),
+            background: "#D9D6E5",
+            borderRadius: "20px",
+            overflow: "hidden",
+            display: "grid",
+            gridTemplateColumns: "repeat(3, 1fr)",
+            gap: "1px",
+          }}
+        >
+          {metrics.map((m, i) => (
+            <div
+              key={i}
+              style={{ background: "#FFFFFF", padding: "28px 20px", textAlign: "center" }}
+            >
+              <div
+                style={{
+                  ...gradientText,
+                  fontSize: "clamp(1.8rem, 3vw, 2.4rem)",
+                  fontWeight: 800,
+                  lineHeight: 1,
+                  letterSpacing: "-0.02em",
+                }}
+              >
+                {counts[i]}
+                {m.suffix}
+              </div>
+              <div
+                style={{
+                  marginTop: "10px",
+                  fontSize: "12px",
+                  color: "#5E6472",
+                  fontWeight: 500,
+                  lineHeight: 1.5,
+                }}
+              >
+                {m.label}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div
+          style={{
+            ...fadeStyle(650),
+            width: "48px",
+            height: "2px",
+            borderRadius: "2px",
+            background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
+            margin: "40px auto",
+          }}
+        />
+
+        <div>
+          {valueLines.map((line, i) => (
+            <p
+              key={i}
+              className="value-line"
+              style={{
+                ...fadeStyle(800 + i * 130, 10),
+                fontSize: "clamp(1rem, 1.8vw, 1.15rem)",
+                color: "#5E6472",
+                lineHeight: 2.1,
+                fontWeight: 400,
+                transition: `opacity 0.6s ease ${800 + i * 130}ms, transform 0.6s ease ${800 + i * 130}ms, color 0.3s ease`,
+              }}
+              onMouseEnter={(e) => (e.currentTarget.style.color = "#1B1B21")}
+              onMouseLeave={(e) => (e.currentTarget.style.color = "#5E6472")}
+            >
+              {line.parts.map((p, j) =>
+                p.bold ? (
+                  <strong key={j} style={{ color: "#1B1B21", fontWeight: 700 }}>
+                    {p.text}
+                  </strong>
+                ) : (
+                  <span key={j}>{p.text}</span>
+                )
+              )}
+            </p>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
