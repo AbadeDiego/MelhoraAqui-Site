@@ -11,13 +11,6 @@ const benefits: { t: string; d: string; icon: LucideIcon }[] = [
   { t: "Vantagem Competitiva", d: "Antecipe movimentos do mercado.", icon: Trophy },
 ];
 
-const storySteps = [
-  "Uma única sugestão pode parecer apenas uma opinião.",
-  "Milhares delas revelam padrões.",
-  "Padrões revelam tendências.",
-  "Tendências revelam oportunidades.",
-  "Oportunidades criam líderes de mercado.",
-];
 
 const naoSomos = ["SAC", "Site de reclamações", "Pesquisa tradicional", "Programa de cashback"];
 const somos = [
