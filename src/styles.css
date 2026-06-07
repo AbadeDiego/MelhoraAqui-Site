@@ -270,3 +270,13 @@
 
 .animate-float { animation: float 6s ease-in-out infinite; }
 .animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
+
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.6; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+.typing-dot {
+  width: 5px; height: 5px; border-radius: 50%;
+  background: #A78BFA;
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
