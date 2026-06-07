@@ -46,26 +46,8 @@ export function ConsumerJourney() {
         </div>
 
         {/* Como funciona */}
-        <div id="como-funciona" className="mt-24 grid gap-12 lg:grid-cols-2 lg:items-center">
-          <div className="reveal">
-            <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">Como funciona</p>
-            <h3 className="mt-3 text-3xl font-semibold tracking-tightest md:text-5xl">
-              Leva menos de <span className="text-gradient-accent">30 segundos</span>.
-            </h3>
-            <ol className="mt-10 space-y-5">
-              {steps.map((s) => (
-                <li key={s.n} className="flex items-start gap-4">
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-full glass text-xs font-medium">
-                    {s.n}
-                  </span>
-                  <span className="text-base text-foreground/90 md:text-lg">{s.t}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <ComoFunciona />
 
-          <WhatsappPreview />
-        </div>
 
         {/* Benefícios */}
         <div className="mt-32" style={{ background: '#ECEAF3', padding: '56px 32px', marginLeft: '-32px', marginRight: '-32px', width: 'calc(100% + 64px)' }}>
