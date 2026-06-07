@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { Wrench, GitBranch, Trophy, Lightbulb, Coins, Users, type LucideIcon } from "lucide-react";
 import { WHATSAPP_URL } from "@/lib/links";
 
