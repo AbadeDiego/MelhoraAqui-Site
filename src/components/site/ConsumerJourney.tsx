@@ -169,16 +169,7 @@ export function ConsumerJourney() {
               >
                 Recompensas
               </p>
-              <h3
-                className="mt-4 text-balance"
-                style={{
-                  color: '#1B1B21',
-                  fontWeight: 800,
-                  fontSize: 'clamp(2rem, 4vw, 3rem)',
-                  letterSpacing: '-0.02em',
-                  lineHeight: 1.1,
-                }}
-              >
+              <h3 className="mt-4 text-balance text-5xl font-semibold leading-[1.02] tracking-tightest text-foreground md:text-6xl lg:text-[4.25rem]">
                 Boas ideias merecem reconhecimento.
               </h3>
             </div>
