@@ -135,10 +135,15 @@ function HeroCarousel() {
     const onSelect = () => setSelected(emblaApi.selectedScrollSnap());
     emblaApi.on("select", onSelect);
     onSelect();
+    const interval = setInterval(() => {
+      emblaApi.scrollNext();
+    }, 4000);
     return () => {
       emblaApi.off("select", onSelect);
+      clearInterval(interval);
     };
   }, [emblaApi]);
+
 
   const scrollPrev = useCallback(() => emblaApi?.scrollPrev(), [emblaApi]);
   const scrollNext = useCallback(() => emblaApi?.scrollNext(), [emblaApi]);
