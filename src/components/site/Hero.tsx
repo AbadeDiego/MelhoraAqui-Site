@@ -145,7 +145,7 @@ function HeroCarousel() {
   const scrollTo = useCallback((i: number) => emblaApi?.scrollTo(i), [emblaApi]);
 
   return (
-    <div className="reveal relative mx-auto w-full max-w-[520px]">
+    <div className="reveal relative mx-auto w-full max-w-[460px]">
       {/* Ambient halo */}
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[110%] w-[110%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle_at_center,oklch(0.78_0.12_295/0.22),transparent_65%)]" />
 
