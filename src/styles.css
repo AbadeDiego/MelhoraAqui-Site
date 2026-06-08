@@ -280,3 +280,11 @@
   background: #A78BFA;
   animation: typing-bounce 1.2s infinite ease-in-out;
 }
+
+.vision-statement {
+  cursor: default;
+  transition: color 0.3s ease;
+}
+.vision-statement:hover {
+  color: #1B1B21 !important;
+}
