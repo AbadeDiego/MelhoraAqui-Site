@@ -1,27 +1,172 @@
 import { WHATSAPP_URL } from "@/lib/links";
+import { useEffect, useRef, useState } from "react";
+
+const gradientText: React.CSSProperties = {
+  background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  color: "transparent",
+};
 
 export function Vision() {
-  const lines = [
-    "Consumidores ganham voz.",
-    "Empresas ganham clareza.",
-    "Produtos evoluem mais rápido.",
-    "Mercados se tornam mais inteligentes.",
-  ];
+  const ref = useRef<HTMLElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            setInView(true);
+            io.disconnect();
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const fade = (delay: number, y = 0): React.CSSProperties => ({
+    opacity: inView ? 1 : 0,
+    transform: inView ? "translateY(0)" : `translateY(${y}px)`,
+    transition: `opacity 0.5s ease ${delay}ms, transform 0.5s ease ${delay}ms`,
+  });
+
+  const fadeHeadline: React.CSSProperties = {
+    opacity: inView ? 1 : 0,
+    transform: inView ? "translateY(0)" : "translateY(18px)",
+    transition: "opacity 0.7s ease 150ms, transform 0.7s ease 150ms",
+  };
+
   return (
-    <section id="visao" className="relative px-6 py-24 md:py-36">
-      <div className="mx-auto max-w-4xl text-center">
-        <h2 className="reveal text-balance text-4xl font-semibold tracking-tightest md:text-6xl">
-          <span className="text-gradient">O futuro dos produtos</span>
+    <section
+      id="visao"
+      ref={ref}
+      className="relative overflow-hidden"
+      style={{ background: "#ECEAF3", padding: "88px 40px", textAlign: "center" }}
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2"
+        style={{
+          width: "800px",
+          height: "400px",
+          background:
+            "radial-gradient(ellipse 60% 45% at 50% 0%, rgba(167,139,250,0.13) 0%, transparent 70%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2"
+        style={{
+          width: "600px",
+          height: "250px",
+          background:
+            "radial-gradient(ellipse 50% 40% at 50% 100%, rgba(124,58,237,0.07) 0%, transparent 70%)",
+        }}
+      />
+
+      <div className="relative mx-auto max-w-4xl">
+        <h2
+          style={{
+            ...fadeHeadline,
+            fontSize: "clamp(2rem, 4vw, 3rem)",
+            fontWeight: 800,
+            color: "#1B1B21",
+            lineHeight: 1.15,
+            marginBottom: "48px",
+          }}
+        >
+          <span className="inline-block">O futuro dos produtos</span>
           <br />
-          <span className="text-muted-foreground">será construído por quem os utiliza.</span>
+          <span className="inline-block">
+            será construído por{" "}
+            <span style={gradientText}>quem os utiliza.</span>
+          </span>
         </h2>
-        <div className="mt-14 space-y-3">
-          {lines.map((l) => (
-            <p key={l} className="reveal text-lg text-foreground/90 md:text-2xl">{l}</p>
-          ))}
+
+        <div>
+          <p
+            className="vision-statement"
+            style={{
+              ...fade(550, 10),
+              fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
+              fontWeight: 500,
+              color: "#5E6472",
+              lineHeight: 2.2,
+            }}
+          >
+            Consumidores ganham <strong style={{ color: "#1B1B21", fontWeight: 700 }}>voz</strong>.
+          </p>
+          <p
+            className="vision-statement"
+            style={{
+              ...fade(700, 10),
+              fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
+              fontWeight: 500,
+              color: "#5E6472",
+              lineHeight: 2.2,
+            }}
+          >
+            Empresas ganham <strong style={{ color: "#1B1B21", fontWeight: 700 }}>clareza</strong>.
+          </p>
+          <p
+            className="vision-statement"
+            style={{
+              ...fade(850, 10),
+              fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
+              fontWeight: 500,
+              color: "#5E6472",
+              lineHeight: 2.2,
+            }}
+          >
+            Produtos evoluem <span style={gradientText}>mais rápido</span>.
+          </p>
+          <p
+            className="vision-statement"
+            style={{
+              ...fade(1000, 10),
+              fontSize: "clamp(1.05rem, 2vw, 1.25rem)",
+              fontWeight: 500,
+              color: "#5E6472",
+              lineHeight: 2.2,
+            }}
+          >
+            Mercados se tornam <span style={gradientText}>mais inteligentes</span>.
+          </p>
         </div>
-        <p className="reveal mt-10 text-sm uppercase tracking-[0.25em] text-muted-foreground">
-          Essa é a missão do MelhoraAqui.
+
+        <div
+          style={{
+            opacity: inView ? 1 : 0,
+            transition: "opacity 0.5s ease 1250ms",
+            width: "40px",
+            height: "2px",
+            borderRadius: "2px",
+            background: "linear-gradient(135deg, #7C3AED, #A78BFA)",
+            margin: "0 auto 28px",
+            marginTop: "32px",
+          }}
+        />
+
+        <p
+          style={{
+            opacity: inView ? 1 : 0,
+            transition: "opacity 0.5s ease 1400ms",
+            fontSize: "11px",
+            fontWeight: 700,
+            letterSpacing: "0.22em",
+            textTransform: "uppercase",
+          }}
+        >
+          <span style={{ color: "#8B5CF6" }}>Essa é a missão do </span>
+          <span style={{ color: "#A78BFA" }}>MelhoraAqui</span>
+          <span style={{ color: "#8B5CF6" }}>.</span>
         </p>
       </div>
     </section>
