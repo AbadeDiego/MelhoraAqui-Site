@@ -216,16 +216,11 @@ function ValueProposition() {
           Para a sua empresa
         </div>
         <h3
-          style={{
-            ...fadeStyle(200, 16),
-            fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)",
-            fontWeight: 800,
-            color: "#1B1B21",
-            lineHeight: 1.18,
-            letterSpacing: "-0.02em",
-          }}
+          className="text-balance text-4xl font-semibold leading-[1.02] tracking-tightest text-foreground md:text-5xl lg:text-[3.25rem]"
+          style={fadeStyle(200, 16)}
         >
-          Transforme a voz do cliente em <span style={gradientText}>vantagem de negócio.</span>
+          <span className="text-foreground">Transforme a voz do cliente em </span>
+          <span className="text-gradient">vantagem de negócio.</span>
         </h3>
         <p
           style={{
@@ -385,21 +380,14 @@ function Differential() {
       />
       <div className="relative mx-auto max-w-5xl">
         <h3
-          className="text-balance text-center"
-          style={{
-            fontSize: "clamp(1.7rem, 3.2vw, 2.5rem)",
-            fontWeight: 800,
-            color: "#1B1B21",
-            lineHeight: 1.18,
-            letterSpacing: "-0.02em",
-            marginBottom: "48px",
-          }}
+          className="text-balance text-center text-4xl font-semibold leading-[1.02] tracking-tightest text-foreground md:text-5xl lg:text-[3.25rem]"
+          style={{ marginBottom: "48px" }}
         >
-          <span style={fade(100, 0, 14)} className="inline-block">
+          <span style={fade(100, 0, 14)} className="inline-block text-foreground">
             Não coletamos opiniões.
           </span>
           <br />
-          <span style={{ ...fade(220, 0, 14), ...gradientText }} className="inline-block">
+          <span style={fade(220, 0, 14)} className="inline-block text-gradient-accent">
             Capturamos sinais do futuro.
           </span>
         </h3>
