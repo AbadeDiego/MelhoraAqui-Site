@@ -1,0 +1,30 @@
+# Dependencies / build artifacts (rebuilt inside the image)
+node_modules
+.output
+.nitro
+.vite
+dist
+build
+
+# Local env & secrets — inject these via Coolify, never bake into the image
+.env
+.env.*
+!.env.example
+
+# VCS / tooling / editor
+.git
+.gitignore
+.lovable
+.vscode
+.idea
+.claude
+
+# Logs & OS cruft
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Docker meta
+Dockerfile
+.dockerignore

@@ -12,4 +12,10 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  // Self-hosting on a VPS (Coolify): force-enable Nitro with the Node server
+  // preset so `vite build` emits a runnable server at `.output/server/index.mjs`.
+  // Inside Lovable's sandbox this override is ignored (the build is forced to
+  // Cloudflare); it only takes effect on our own infra. The `NITRO_PRESET` env
+  // var still wins if set. See @lovable.dev/vite-tanstack-config.
+  nitro: { preset: "node-server" },
 });
