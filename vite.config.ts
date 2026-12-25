@@ -1,3 +1,4 @@
+import qr from "qrcode-generator";
 import { defineConfig } from "vite";
 import {
   ArrowRight,
@@ -10,15 +11,10 @@ import {
   X,
   Lightbulb,
   Camera,
-  MessageCircle,
-  Sparkles,
-  Gift,
+  ClipboardList,
+  CirclePlay,
+  Download,
   Plus,
-  ChartNoAxesCombined,
-  ScanSearch,
-  Check,
-  ChevronDown,
-  Target,
 } from "lucide";
 const icons = {
   ArrowRight,
@@ -31,15 +27,10 @@ const icons = {
   X,
   Lightbulb,
   Camera,
-  MessageCircle,
-  Sparkles,
-  Gift,
+  ClipboardList,
+  CirclePlay,
+  Download,
   Plus,
-  ChartNoAxesCombined,
-  ScanSearch,
-  Check,
-  ChevronDown,
-  Target,
 };
 function icon(key: keyof typeof icons) {
   const content = icons[key]
@@ -63,9 +54,17 @@ function icon(key: keyof typeof icons) {
   );
 }
 const site = new URL(process.env.SITE_URL || "https://www.melhoraaqui.com.br").origin + "/";
-const title = "Melhora Aqui | Sugira melhorias e ganhe pontos";
+const title = "Melhora Aqui | Ganhe pontos e resgate por Pix";
 const description =
-  "Envie sugestões de produtos pelo WhatsApp e ganhe pontos por ideias aprovadas. Conheça também a análise de sugestões para empresas.";
+  "Baixe o Melhora Aqui. Sugira melhorias em qualquer produto, cumpra missões, responda a pesquisas e assista a anúncios para ganhar pontos e trocar por dinheiro.";
+const apple = "https://apps.apple.com/us/app/melhora-aqui/id6824040974";
+const google = "https://play.google.com/store/apps/details?id=br.com.melhoraaqui&hl=en-US";
+function code(url: string) {
+  const q = qr(0, "M");
+  q.addData(url);
+  q.make();
+  return '<img alt="" src="' + q.createDataURL(6, 24) + '">';
+}
 export default defineConfig({
   plugins: [
     {
@@ -77,7 +76,10 @@ export default defineConfig({
             .replaceAll("@site/", site)
             .replaceAll("@title", title)
             .replaceAll("@description", description)
-            .replaceAll("@whatsapp", "https://wa.me/554188588394")
+            .replaceAll("@apple", apple)
+            .replaceAll("@google", google.replaceAll("&", "&amp;"))
+            .replaceAll("@qrIOS", code(apple))
+            .replaceAll("@qrAndroid", code(google))
             .replace(/@icon\((\w+)\)/g, (_, name: keyof typeof icons) => icon(name));
         },
       },

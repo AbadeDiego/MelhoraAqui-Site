@@ -218,7 +218,7 @@ button:active,
   opacity: 1;
 }
 .photos img,
-#empresa img {
+#produtos img {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -291,11 +291,11 @@ p {
   animation: show 0.32s ease;
 }
 .slide .btn {
-  min-width: 230px;
+  min-width: 184px;
 }
 .learn {
   position: absolute;
-  left: 260px;
+  left: 216px;
   bottom: 0;
   height: 54px;
 }
@@ -556,7 +556,7 @@ input {
   font-size: 14px;
 }
 .options button:hover,
-.options button.chosen {
+.options button[aria-pressed="true"] {
   background: var(--gold);
 }
 .options b {
@@ -572,17 +572,17 @@ input {
   font-size: 14px;
   margin: 8px 0 0;
 }
-#empresa picture {
+#produtos picture {
   align-self: stretch;
   border-radius: var(--radius);
   overflow: hidden;
   position: relative;
 }
-#empresa img {
+#produtos img {
   position: absolute;
   inset: 0;
 }
-#empresa .btn {
+#produtos .btn {
   margin-top: 32px;
 }
 details {
@@ -641,7 +641,7 @@ footer a:last-child {
 }
 @media (hover: hover) {
   .photos:hover img,
-  #empresa picture:hover img {
+  #produtos picture:hover img {
     transform: scale(1.035);
   }
   #top:hover .photos img {
@@ -724,10 +724,10 @@ footer a:last-child {
     grid-template-columns: 1fr;
     gap: 38px;
   }
-  #empresa picture {
+  #produtos picture {
     height: clamp(275px, 65vw, 450px);
   }
-  #empresa img {
+  #produtos img {
     object-position: center 32%;
   }
   footer {
@@ -992,5 +992,123 @@ footer a:last-child {
     position: absolute;
     padding: 0;
     bottom: 10px;
+  }
+}
+.stores {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.stores a {
+  display: grid;
+  place-items: center;
+  padding: 12px 24px;
+  background: var(--purple);
+  color: white;
+  border-radius: 32px;
+  font-size: 18px;
+  font-weight: 750;
+}
+.stores a:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+details .stores {
+  justify-content: start;
+  margin: 20px 0;
+}
+.end .stores a {
+  background: white;
+  color: var(--deep);
+  min-width: 160px;
+}
+.end .stores a:hover {
+  background: var(--gold);
+}
+dialog {
+  border: none;
+  border-radius: var(--radius);
+  padding: 36px;
+  width: min(94%, 560px);
+  text-align: center;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+dialog::backdrop {
+  background: #1e0836ac;
+  backdrop-filter: blur(6px);
+}
+dialog form {
+  display: flex;
+  justify-content: end;
+}
+dialog button {
+  border-radius: 50%;
+  background: var(--mist);
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+}
+dialog h2 {
+  font-size: 36px;
+  margin-top: 8px;
+}
+dialog p {
+  font-size: 18px;
+  margin: 16px 0 24px;
+}
+dialog .stores a {
+  padding: 12px 12px 20px;
+  background: var(--mist);
+  color: var(--purple);
+  border-radius: 18px;
+  flex: 1;
+}
+dialog .stores span {
+  font-size: 14px;
+  font-weight: 500;
+}
+dialog img {
+  width: 100%;
+  max-width: 190px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+}
+dialog .stores a:hover {
+  background: #ffedba;
+}
+@media (max-width: 700px) {
+  .bar .btn {
+    display: flex;
+    font-size: 14px;
+    min-height: 42px;
+    padding: 8px 14px;
+    margin-right: 8px;
+  }
+  .bar .btn svg {
+    display: none;
+  }
+  .brand {
+    width: clamp(116px, 35vw, 160px);
+  }
+  dialog {
+    padding: 16px;
+  }
+  dialog h2 {
+    font-size: 28px;
+  }
+  dialog .stores a {
+    font-size: 16px;
+    padding: 10px;
+  }
+}
+@media (max-width: 359px) {
+  .bar .btn {
+    padding-inline: 9px;
+  }
+  .bar .brand {
+    width: 108px;
   }
 }

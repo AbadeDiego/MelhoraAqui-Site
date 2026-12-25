@@ -1,5 +1,33 @@
 const one = <T extends HTMLElement = HTMLElement>(s: string) => document.querySelector<T>(s)!;
 const all = (s: string) => Array.from(document.querySelectorAll<HTMLElement>(s));
+// On desktop and unknown devices keep both stores accessible.
+const chooser = one<HTMLDialogElement>("dialog");
+const ua = navigator.userAgent;
+const ios =
+  /iPhone|iPad|iPod/i.test(ua) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const platform = /android/i.test(ua) ? "android" : ios ? "ios" : null;
+for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-download]")) {
+  if (platform) {
+    const store = one<HTMLAnchorElement>('[data-store="' + platform + '"]');
+    link.href = store.href;
+    link.setAttribute("aria-label", "Baixar o app na loja " + store.textContent);
+  } else if (typeof chooser.showModal === "function") {
+    link.setAttribute("aria-haspopup", "dialog");
+    link.onclick = (e) => {
+      e.preventDefault();
+      chooser.showModal();
+    };
+  }
+}
+chooser.addEventListener("click", (e) => {
+  const box = chooser.getBoundingClientRect();
+  if (
+    e.target === chooser &&
+    (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom)
+  )
+    chooser.close();
+});
 const menu = one("#menu");
 function toggleMenu(open: boolean) {
   menu.setAttribute("aria-expanded", String(open));
@@ -34,7 +62,7 @@ function schedule() {
     remaining -= performance.now() - started;
     timer = 0;
   }
-  const run = !paused && visible && !document.hidden;
+  const run = !paused && visible && !document.hidden && !chooser.open;
   if (run) {
     started = performance.now();
     timer = window.setTimeout(() => show(current + 1), remaining);
@@ -43,6 +71,7 @@ function schedule() {
   hero.classList.toggle("paused", paused);
   one("#pause").setAttribute("aria-label", paused ? "Reproduzir carrossel" : "Pausar carrossel");
 }
+new MutationObserver(schedule).observe(chooser, { attributes: true, attributeFilter: ["open"] });
 function photo(i: number) {
   const tpl = document.querySelectorAll(".photos template")[i - 1] as
     HTMLTemplateElement | undefined;
@@ -122,19 +151,15 @@ const input = one<HTMLInputElement>("#points");
 const options = all(".options button");
 function simulate() {
   const points = input.valueAsNumber;
-  const next = options.find((o) => Number(o.dataset.p) > points);
-  const best = options.filter((o) => Number(o.dataset.p) <= points).at(-1);
-  options.forEach((o) => o.classList.toggle("chosen", o === best));
-  one("#value").textContent = points + (points === 1 ? " ponto" : " pontos");
-  const delta = Number(next?.dataset.p) - points;
+  options.forEach((o) => o.setAttribute("aria-pressed", String(Number(o.dataset.p) === points)));
+  const label = points.toLocaleString("pt-BR") + " pontos";
+  one("#value").textContent = label;
+  input.setAttribute("aria-valuetext", label);
+  const money = (points / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
   one("#result").textContent =
-    (best ? "Troca de R$ " + best.dataset.v + ". " : "") +
-    (next
-      ? (delta === 1 ? "Falta 1 ponto" : "Faltam " + delta + " pontos") +
-        " para R$ " +
-        next.dataset.v +
-        "."
-      : "Você atingiu a maior faixa da tabela.");
+    points < 500
+      ? "Faltam " + (500 - points) + " pontos para o primeiro resgate de R$ 5."
+      : "Valor em dinheiro: " + money;
 }
 options.forEach(
   (o) =>
