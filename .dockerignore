@@ -14,7 +14,6 @@ build
 # VCS / tooling / editor
 .git
 .gitignore
-.lovable
 .vscode
 .idea
 .claude

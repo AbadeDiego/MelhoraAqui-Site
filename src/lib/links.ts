@@ -1,1 +1,0 @@
-export const WHATSAPP_URL = "https://wa.me/554188588394";

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>@title</title>
+<meta name="description" content="@description">
+<link rel="canonical" href="@site/">
+<meta property="og:locale" content="pt_BR"><meta property="og:type" content="website">
+<meta property="og:title" content="@title"><meta property="og:description" content="@description">
+<meta property="og:url" content="@site/"><meta property="og:image" content="@site/media/social.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="@title">
+<meta name="twitter:description" content="@description"><meta name="twitter:image" content="@site/media/social.jpg">
+<link rel="icon" href="/media/64.png"><link rel="apple-touch-icon" href="/media/180.png">
+<link rel="preload" href="/src/sn-pro.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Melhora Aqui","url":"@site/","logo":"@site/media/logo.png","description":"@description"}</script>
+<script type="module" src="/src/main.ts"></script></head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+<a href="#top"><img class="brand" src="/media/logo.png" alt="Melhora Aqui"></a>
+<nav id="links" aria-label="Principal"><a href="#como-funciona">Como ganhar</a><a href="#recompensas">Resgate em dinheiro</a><a href="#produtos">Produtos</a><a href="#duvidas">Dúvidas</a></nav>
+<a class="btn purple" data-download href="#baixar">@icon(Download) Baixar o app</a>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links">@icon(Menu)@icon(X)</button>
+</div></header>
+<main id="conteudo">
+<section id="top" aria-label="Destaques" aria-roledescription="carrossel">
+<div class="photos"><picture >
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" type="image/avif" srcset="/media/ideia-sm.avif">
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" srcset="/media/ideia-sm.webp">
+<source type="image/avif" srcset="/media/ideia.avif">
+<img src="/media/ideia.webp" fetchpriority="high" alt="Mulher sorrindo ao compartilhar uma ideia pelo celular"></picture>
+<template><picture>
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" type="image/avif" srcset="/media/produto-sm.avif">
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" srcset="/media/produto-sm.webp">
+<source type="image/avif" srcset="/media/produto.avif">
+<img src="/media/produto.webp" fetchpriority="low" alt="Consumidor observa o rótulo ilustrativo da bebida Zumi Tangerina"></picture></template>
+<template><picture>
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" type="image/avif" srcset="/media/missao-sm.avif">
+<source media="(max-width: 700px) and (orientation: portrait), (max-width: 519px), (max-width: 700px) and (min-height: 481px)" srcset="/media/missao-sm.webp">
+<source type="image/avif" srcset="/media/missao.avif">
+<img src="/media/missao.webp" fetchpriority="low" alt="Consumidora grava um vídeo com o sérum fictício Lumiá, de rótulo floral"></picture></template></div>
+<div class="wrap stage">
+<div class="copy">
+<div class="slide">
+<h1>Sua opinião <br>pode virar <br><em>dinheiro.<svg viewBox="0 0 310 22" aria-hidden="true"><path d="M4 19 Q130 -6 303 10 Q175 4 91 19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+<p>Ganhe pontos com sugestões, missões e pesquisas. Troque por dinheiro via Pix.</p>
+<a class="btn yellow" data-download href="#baixar">@icon(Download) Baixar o app</a></div>
+<div class="slide" hidden><h2>O que você <br>mudaria nesse <br><em>produto?</em></h2>
+<p>Envie uma foto e sugira melhorias em qualquer produto. Ideias aprovadas valem pontos.</p><a class="btn yellow" data-download href="#baixar">@icon(Download) Baixar o app</a></div>
+<div class="slide" hidden><h2>Uma postagem <br>pode valer <br><em>mais pontos.</em></h2>
+<p>Escolha uma missão no app e publique sobre o produto nas suas redes sociais.</p><a class="btn yellow" data-download href="#baixar">@icon(Download) Baixar o app</a></div>
+<a class="learn" href="#como-funciona">Como funciona @icon(ArrowRight)</a>
+</div>
+<div class="bubble" aria-hidden="true"><span>@icon(Lightbulb)</span><b>Já pensou se tivesse<br>uma versão sem açúcar?</b></div>
+<div class="controls">
+<button id="pause" aria-label="Pausar carrossel">@icon(Pause)@icon(Play)</button>
+<div class="tracks"><button aria-label="Ver destaque 1"><span></span></button><button aria-label="Ver destaque 2"><span></span></button><button aria-label="Ver destaque 3"><span></span></button></div>
+<button id="prev" aria-label="Destaque anterior">@icon(ArrowLeft)</button><button id="next" aria-label="Próximo destaque">@icon(ArrowRight)</button>
+</div></div></section>
+<section class="wrap block" id="como-funciona">
+<div id="consumidor" class="center"><small>Como ganhar</small><h2>Quatro formas de <em>somar pontos.</em></h2></div>
+<div class="steps">
+<button aria-controls="example" data-msg="A embalagem do café poderia ter um fecho para manter o aroma depois de aberta." aria-pressed="true"><span>@icon(Lightbulb)</span><strong>Sugira melhorias</strong><span class="explanation">Fotografe o produto e conte o que mudaria. Sugestões aprovadas rendem pontos.</span></button>
+<button aria-controls="example" data-msg="Uma missão pode pedir que você publique um vídeo mostrando como usa um cosmético." aria-pressed="false"><span>@icon(Camera)</span><strong>Cumpra missões</strong><span class="explanation">Escolha uma tarefa no app. Algumas pedem uma publicação nas suas redes sociais.</span></button>
+<button aria-controls="example" data-msg="Que informação você procura primeiro no rótulo de um alimento?" aria-pressed="false"><span>@icon(ClipboardList)</span><strong>Responda a pesquisas</strong><span class="explanation">Compartilhe sua experiência com os produtos que fazem parte da sua rotina.</span></button>
+<button aria-controls="example" data-msg="Quando houver um anúncio com recompensa, siga as instruções no app para ganhar pontos extras." aria-pressed="false"><span>@icon(CirclePlay)</span><strong>Assista a anúncios</strong><span class="explanation">Aproveite os anúncios com recompensa disponíveis no app para aumentar seu saldo.</span></button>
+</div>
+<div class="example" id="example"><p id="activity"></p><b>Exemplo no app</b><output id="message">A embalagem do café poderia ter um fecho para manter o aroma depois de aberta.</output><button aria-label="Próximo exemplo">@icon(ArrowRight)</button></div>
+</section>
+<section id="recompensas"><div class="wrap block split">
+<div><small>Resgate via Pix</small><h2>Seus pontos,<br><em>seu dinheiro.</em></h2><p>A partir de 500 pontos, você pode resgatar R$ 5 pelo app. Simule outros saldos para ver quanto valem em reais.</p><a class="btn yellow" data-download href="#baixar">@icon(Download) Baixar o app</a></div>
+<div class="calc"><label for="points">Simule seu saldo</label><output for="points" id="value">500 pontos</output>
+<input id="points" type="range" min="0" max="5000" step="50" value="500">
+<div class="options"><button data-p="500">500 pts<b>R$ 5</b></button><button data-p="1000">1.000 pts<b>R$ 10</b></button><button data-p="2500">2.500 pts<b>R$ 25</b></button><button data-p="5000">5.000 pts<b>R$ 50</b></button></div>
+<output id="result" for="points"></output><p>Cada ponto vale R$ 0,01. Confira as condições de resgate no app.</p></div></div></section>
+<section id="produtos" class="wrap block split">
+<picture><source type="image/avif" srcset="/media/produto-sm.avif"><img src="/media/produto-sm.webp" alt="Consumidor examina uma lata de Zumi com uma ilustração de tangerina" loading="lazy" width="900" height="757"></picture>
+<div><small>Produtos</small><h2>Vale <em>qualquer produto.</em></h2>
+<p>Do café da manhã ao carro na garagem, você pode sugerir melhorias em tudo o que usa. Escolha uma categoria e veja exemplos.</p>
+<details name="categoria" open><summary>Alimentos e bebidas @icon(Plus)</summary><p>Um suco sem açúcar, um pacote de biscoitos com fecho ou um rótulo com letras maiores.</p></details>
+<details name="categoria"><summary>Cosméticos e higiene @icon(Plus)</summary><p>Um creme com dosador ou uma tampa de xampu mais fácil de abrir com as mãos molhadas.</p></details>
+<details name="categoria"><summary>Limpeza e casa @icon(Plus)</summary><p>Um detergente com refil ou uma tampa que ajude a medir o sabão líquido.</p></details>
+<details name="categoria"><summary>Carros e motos @icon(Plus)</summary><p>Um porta-copos que acomode garrafas maiores ou um painel mais legível sob o sol.</p></details>
+<details name="categoria"><summary>Computadores, eletrônicos e apps @icon(Plus)</summary><p>Um notebook com mais entradas USB ou um aplicativo com botões maiores.</p></details>
+<details name="categoria"><summary>E todos os outros produtos? @icon(Plus)</summary><p>Roupas, brinquedos, móveis e ferramentas também valem. Mesmo que seu produto não apareça nesta lista, envie sua ideia pelo app.</p></details>
+</div></section>
+<section id="duvidas"><div class="wrap block split"><div><small>Dúvidas frequentes</small><h2>Antes de <em>começar.</em></h2></div><div>
+<details><summary>Como envio uma sugestão? @icon(Plus)</summary><p>Abra o Melhora Aqui, fotografe o produto e explique o que poderia funcionar melhor. Acompanhe a análise no app.</p></details>
+<details><summary>Preciso publicar nas redes sociais? @icon(Plus)</summary><p>Só se você escolher uma missão que peça uma publicação. Também é possível ganhar pontos com sugestões, pesquisas e anúncios.</p></details>
+<details><summary>Como recebo o dinheiro? @icon(Plus)</summary><p>Complete seu perfil e, ao atingir 500 pontos, peça o resgate no app. A chave Pix deve estar vinculada ao mesmo CPF da sua conta.</p></details>
+<details><summary>Onde baixo o aplicativo? @icon(Plus)</summary><p>No iPhone, use a App Store. No Android, use o Google Play.</p><div class="stores"><a href="@apple" data-store="ios">App Store</a><a href="@google" data-store="android">Google Play</a></div></details>
+</div></div></section>
+<section class="end center" id="baixar"><img src="/media/alvo-branco.png" alt="" loading="lazy" width="56" height="76"><h2>Baixe o app e <em>comece a pontuar.</em></h2>
+<div class="stores"><a href="@apple" data-store="ios">App Store</a><a href="@google" data-store="android">Google Play</a></div></section>
+</main>
+<footer class="wrap"><img src="/media/logo.png" class="brand" alt="Melhora Aqui" loading="lazy"><a href="#como-funciona">Como ganhar</a><a href="https://empresa.melhoraaqui.com.br/privacidade">Política de privacidade</a><a href="https://empresa.melhoraaqui.com.br/termos">Termos de uso</a><a href="#top" aria-label="Voltar ao topo">@icon(ArrowUp)</a></footer>
+<dialog aria-labelledby="download-title"><form method="dialog"><button aria-label="Fechar">@icon(X)</button></form><h2 id="download-title">Baixe o Melhora Aqui</h2><p>Leia o QR Code com a câmera do celular ou escolha a loja do seu aparelho.</p>
+<div class="stores"><a href="@apple">@qrIOS<span>iPhone</span>App Store</a><a href="@google">@qrAndroid<span>Android</span>Google Play</a></div></dialog>
+</body></html>
