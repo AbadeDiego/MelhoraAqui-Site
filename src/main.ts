@@ -33,6 +33,7 @@ function toggleMenu(open: boolean) {
   menu.setAttribute("aria-expanded", String(open));
   one("nav").classList.toggle("open", open);
 }
+matchMedia("(max-width: 960px)").addEventListener("change", () => toggleMenu(false));
 menu.onclick = () => toggleMenu(menu.getAttribute("aria-expanded") !== "true");
 document.addEventListener("click", (e) => {
   if (!menu.contains(e.target as Node)) toggleMenu(false);
@@ -44,7 +45,7 @@ document.addEventListener("keydown", (e) => {
   }
 });
 one("header").addEventListener("focusout", (e) => {
-  if (!one("header").contains(e.relatedTarget as Node)) toggleMenu(false);
+  if (e.relatedTarget && !one("header").contains(e.relatedTarget as Node)) toggleMenu(false);
 });
 const hero = one("#top");
 const slides = all(".slide"),
@@ -124,7 +125,10 @@ new IntersectionObserver(([entry]) => {
 }).observe(hero);
 let start: Touch | undefined;
 hero.ontouchstart = (e) => {
-  start = e.touches[0];
+  start = e.touches.length === 1 ? e.touches[0] : undefined;
+};
+hero.ontouchcancel = () => {
+  start = undefined;
 };
 hero.ontouchend = (e) => {
   if (!start) return;
@@ -138,10 +142,12 @@ setTimeout(() => {
   if (visible && !paused && !document.hidden) photo(1);
 }, 4500);
 const steps = all(".steps button");
+one("#como-funciona").classList.add("interactive");
 let step = 0;
 function select(n: number) {
   step = n % steps.length;
   steps.forEach((el, i) => el.setAttribute("aria-pressed", String(step === i)));
+  one("#activity").textContent = steps[step].querySelector(".explanation")!.textContent;
   one("#message").textContent = steps[step].dataset.msg!;
 }
 steps.forEach((el, n) => (el.onclick = () => select(n)));
@@ -151,6 +157,7 @@ const input = one<HTMLInputElement>("#points");
 const options = all(".options button");
 function simulate() {
   const points = input.valueAsNumber;
+  input.style.setProperty("--progress", (points / Number(input.max)) * 100 + "%");
   options.forEach((o) => o.setAttribute("aria-pressed", String(Number(o.dataset.p) === points)));
   const label = points.toLocaleString("pt-BR") + " pontos";
   one("#value").textContent = label;
