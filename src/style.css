@@ -1112,3 +1112,11 @@ dialog .stores a:hover {
     width: 108px;
   }
 }
+
+/* Keep the packages in view when the banner crops horizontally. */
+.photos picture[data-slide] img {
+  object-position: 82% 33%;
+}
+#produtos img {
+  object-position: 70% 32%;
+}
